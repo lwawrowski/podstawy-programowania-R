@@ -7,9 +7,9 @@ pagetitle: "Przetwarzanie danych · Zjazd 2"
 <img src="assets/cdv_logo.png" class="cdv-logo" alt="Collegium Da Vinci">
 
 ::: {.cdv-title-text}
-[Zjazd 2 · Podstawy programowania w R]{.cdv-kicker}
+[Podstawy programowania w R]{.cdv-kicker}
 
-# Przetwarzanie danych
+# Przetwarzanie danych z tidyverse
 
 [Łukasz Wawrowski]{.cdv-author}
 
@@ -19,107 +19,638 @@ pagetitle: "Przetwarzanie danych · Zjazd 2"
 ## Plan zjazdu {.smaller .w-plan}
 
 ::: {.columns}
-::: {.column width="55%"}
-**Cel kursu:** mój pierwszy raport z własnych danych.
-
+::: {.column width="52%"}
 **Cel zjazdu:** z surowej tabeli zrobić zestawienie, które odpowiada na pytanie.
 
-Dzisiejsze dane: **bank**, czyli klienci banku i kampania lokat.
+Dwa zbiory danych:
+
+- **bank**: przykłady na slajdach (klienci banku i kampania lokat)
+- **filmy**: Twoje zadania (prawie 3 tys. filmów z budżetem, przychodem i oceną)
 
 Po zjeździe: to samo na **Twoich** danych.
 :::
-::: {.column width="45%"}
+::: {.column width="48%"}
 | Czas | Blok |
 |---|---|
-| 15 min | rozgrzewka w Poll Everywhere |
-| 70 min | blok A: pięć czasowników dplyr |
+| 20 min | quiz ze zjazdu 1 i omówienie |
+| 70 min | blok A: tidyverse i cztery czasowniki |
 | 15 min | przerwa |
-| 70 min | blok B: grupowanie i złączenia |
+| 70 min | blok B: podsumowania w grupach i złączenia |
 | 10 min | przerwa |
-| 60 min | blok AI: Gemini pisze, Ty sprawdzasz |
-| 30 min | podsumowanie i karta wyjścia |
+| 60 min | blok AI: jak pisać prompty i sprawdzać kod |
+| 25 min | podsumowanie |
 :::
 :::
 
 ::: notes
-Pokaż cel kursu i przypomnij, że każdy zjazd kończy się krokiem na własnych danych.
+Zanim zaczniemy quiz: wszyscy w nowym projekcie Posit Cloud uruchamiają instalację pakietów (następny slajd). Trwa kilka minut, więc niech leci w tle podczas quizu.
 :::
 
-## Rozgrzewka: przewidź wynik
+## Zanim zaczniemy {.smaller}
+
+::: {.columns}
+::: {.column width="55%"}
+1. Posit Cloud: **New Project → New RStudio Project**, nazwa `zjazd2`.
+2. W konsoli uruchom (to potrwa kilka minut, niech działa w tle):
 
 ```r
-wiek <- c(34, 51, NA, 52)
-mean(wiek)
+install.packages(c("tidyverse", "readxl", "writexl"))
 ```
+
+3. Utwórz folder `data` i wgraj do niego pliki z materiałów kursu:
+   `bank.xlsx`, `zawody.csv`, `filmy.csv`, `gatunki.csv`.
+4. Utwórz skrypt `zjazd2.R`.
+:::
+::: {.column width="45%"}
+::: {.callout-tip}
+## Pakiet instalujemy raz, ładujemy co sesję
+`install.packages()` to jak kupienie książki: robimy raz w projekcie.
+
+`library()` to zdjęcie jej z półki: robimy na początku każdego skryptu.
+:::
+:::
+:::
+
+# Quiz: zjazd 1 {background-color="#1E252D"}
+
+## Quiz: co pamiętamy ze zjazdu 1? {.smaller}
+
+::: {.columns}
+::: {.column width="55%"}
+**10 pytań, ok. 10 minut.** Odpowiadasz na telefonie albo w nowej karcie przeglądarki. Ten adres przyda się na każdym zjeździe:
+
+::: {style="font-size:1.6em; font-weight:bold; color:#6B5CE0; margin:0.4em 0;"}
+[ADRES-QUIZU]
+:::
+
+- bez punktów za szybkość i bez rankingu
+- odpowiedź możesz zmienić, dopóki nie pokażę wyników
+- swój wynik widzisz tylko Ty, ja widzę wyniki zbiorcze
+:::
+::: {.column width="45%"}
+**Jak to działa:**
+
+1. Pokazuję pytanie, głosujecie.
+2. Odsłaniam wyniki całej grupy.
+3. Wyjaśniamy, gdy są wątpliwości.
+
+Na koniec patrzymy, które pytania sprawiły najwięcej kłopotu.
+:::
+:::
+
+::: notes
+Quiz to aplikacja Shiny z folderu quiz/ (instrukcja w quiz/README.md). Widok prowadzącego: ten sam adres z dopiskiem ?prowadzacy=HASLO. Przycisk „Zmień quiz” → „Zjazd 1: powtórka”. Udostępniam ekran z widokiem prowadzącego, link do quizu wklejam na czat.
+Przed zajęciami: wpisać adres w miejsce [ADRES-QUIZU] (także na slajdach z głosowaniem i kartą wyjścia) i w każdym quizie kliknąć „Od nowa”, żeby wyczyścić odpowiedzi z testów.
+Omówienie: zaczynam od pytań, na które dobrze odpowiedziało mniej niż 60% osób (podświetlone w podsumowaniu).
+:::
+
+## Jeśli quiz nie działa: wersja zapasowa {.w-interactive}
+
+<span class="w-tag">Sprawdź się</span> Te same 10 pytań. Głosujemy na czacie, potem klikam odpowiedź i omawiamy.
+
+```{=html}
+<div class="w-quiz" data-widget="quiz"><script type="application/json">
+{"button": "Następne pytanie", "vertical": true, "items": [
+  {"q": "Co zwróci R?", "code": "x <- c(4, 8, NA)\nmean(x)", "options": ["6", "NA", "błąd", "4"], "answer": "NA", "why": "Jeden brak danych sprawia, że średnia jest nieznana. mean(x, na.rm = TRUE) da 6."}, 
+  {"q": "Co zwróci R?", "code": "typeof(c(1, \"2\", 3))", "options": ["double", "character", "integer", "błąd"], "answer": "character", "why": "Wektor ma jeden typ. Jeden tekst zamienia wszystkie elementy na tekst."}, 
+  {"q": "Która nazwa obiektu spowoduje błąd?", "options": ["dane_2025", "daneKlientow", "2025_dane", "wynik.koncowy"], "answer": "2025_dane", "why": "Nazwa obiektu nie może zaczynać się od cyfry."}, 
+  {"q": "Co zwróci R?", "code": "wektor <- c(10, 20, 30, 40)\nwektor[c(1, 3)]", "options": ["10 30", "10 20 30", "20 40", "błąd"], "answer": "10 30", "why": "W nawiasie kwadratowym podajemy numery elementów: pierwszy i trzeci."}, 
+  {"q": "Co zwróci R?", "code": "sum(c(5, 12, 7, 3) > 4)", "options": ["24", "3", "TRUE", "4"], "answer": "3", "why": "TRUE liczy się jako 1, więc suma to liczba elementów większych od 4."}, 
+  {"q": "Ramka df ma kolumny plec, wzrost, wydatki. Co wybiera to polecenie?", "code": "df[2, \"wzrost\"]", "options": ["drugi wiersz, kolumnę wzrost", "drugą kolumnę, wszystkie wiersze", "całą kolumnę wzrost", "błąd"], "answer": "drugi wiersz, kolumnę wzrost", "why": "df[wiersze, kolumny]: najpierw wiersz, po przecinku kolumna."}, 
+  {"q": "Tak wyglądają pierwsze linie pliku dane.csv. Którą funkcją go wczytasz?", "code": "wiek;plec;dochod\n34;k;4500,50\n51;m;3980,00", "options": ["read.csv()", "read.csv2()", "read.delim()", "read.csv(header = FALSE)"], "answer": "read.csv2()", "why": "Średnik i przecinek dziesiętny: typowy CSV z polskiego Excela."}, 
+  {"q": "Co najpewniej spowodowało ten komunikat?", "code": "Error: object 'Wiek' not found", "options": ["brak pakietu", "zła ścieżka do pliku", "literówka lub wielkość liter w nazwie obiektu", "niedomknięty nawias"], "answer": "literówka lub wielkość liter w nazwie obiektu", "why": "R rozróżnia wielkość liter: wiek to nie Wiek."}, 
+{"q": "W konsoli zamiast > widzisz znak +. Co to oznacza?", "code": "> mean(c(2, 4, 6)\n+", "options": ["R czeka na dokończenie polecenia", "wynik jest dodatni", "R dodał liczby", "R się zawiesił i trzeba go zrestartować"], "answer": "R czeka na dokończenie polecenia", "why": "Brakuje nawiasu zamykającego. Dopisz ) albo naciśnij Esc i popraw polecenie w skrypcie."},
+  {"q": "Co oblicza ten kod?", "code": "mean(iris$Petal.Length[iris$Species == \"virginica\"])", "options": ["średnią długość płatka kwiatów z gatunku virginica", "średnią długość płatka wszystkich kwiatów", "liczbę kwiatów z gatunku virginica", "błąd"], "answer": "średnią długość płatka kwiatów z gatunku virginica", "why": "iris$Petal.Length to kolumna, a [iris$Species == \"virginica\"] zostawia tylko wiersze tego gatunku. Wynik: 5.552."}]}
+</script></div>
+```
+
+# Blok A: tidyverse i cztery czasowniki {background-color="#1E252D"}
+
+## Czym jest tidyverse? {.smaller}
+
+::: {.columns}
+::: {.column width="55%"}
+**Zestaw pakietów**, które mają wspólny styl i dobrze ze sobą współpracują. Jedno polecenie ładuje najważniejsze z nich:
+
+```r
+library(tidyverse)
+```
+
+| Pakiet | Do czego | Zjazd |
+|---|---|---|
+| `readr`, `readxl` | wczytywanie plików CSV i Excel | 2 |
+| `dplyr` | przetwarzanie tabel | **2** |
+| `tidyr` | zmiana kształtu tabel | 2 |
+| `ggplot2` | wykresy | 3 |
+:::
+::: {.column width="45%"}
+**Dlaczego tidyverse, a nie R „bazowy”?**
+
+Ten sam wynik, czytelniejszy zapis:
+
+```r
+# R bazowy (zjazd 1)
+mean(bank$saldo[bank$wiek > 60])
+
+# tidyverse
+bank |>
+  filter(wiek > 60) |>
+  summarise(srednie_saldo = mean(saldo))
+```
+
+Kod w tidyverse czyta się prawie jak zdanie. Dlatego też asystenci AI najczęściej odpowiadają właśnie w tym stylu.
+:::
+:::
+
+::: notes
+library(tidyverse) nie ładuje readxl, dlatego ładujemy go osobno.
+Komunikat o „conflicts” po library(tidyverse) jest normalny: dplyr::filter zasłania stats::filter.
+:::
+
+## Wczytanie danych bank {.smaller}
+
+::: {.columns}
+::: {.column width="48%"}
+```r
+library(tidyverse)
+library(readxl)
+
+bank <- read_excel("data/bank.xlsx",
+                   guess_max = 50000)
+glimpse(bank)
+```
+
+- `read_excel()` czyta pliki `.xlsx` (pakiet `readxl`)
+- `read_csv()` i `read_csv2()` to szybsze odpowiedniki `read.csv()` i `read.csv2()`
+- wynik to **tibble**: ramka danych, która ładniej się wyświetla
+
+`glimpse()` to nowoczesne `str()`: wszystkie kolumny, ich typy i pierwsze wartości.
+:::
+::: {.column width="52%"}
+```
+Rows: 45,211
+Columns: 17
+$ wiek        <dbl> 58, 44, 33, 47, 33, 35, …
+$ praca       <dbl> 3, 9, 5, 6, NA, 3, 3, 5, …
+$ stan_cywil  <dbl> 2, 1, 2, 2, 1, 2, 1, 3, …
+$ wykszt      <chr> "wyzsze", "srednie", "sr…
+$ kredyt      <chr> "nie", "nie", "nie", "ni…
+$ saldo       <dbl> 2143, 29, 2, 1506, 1, 23…
+$ hipoteka    <chr> "tak", "tak", "tak", "ta…
+$ pozyczka    <chr> "nie", "nie", "tak", "ni…
+$ kontakt     <dbl> NA, NA, NA, NA, NA, NA, …
+…
+$ wynik       <chr> "nie", "nie", "nie", "ni…
+```
+
+`wynik`: czy klient założył lokatę. Opis kolumn: `bank_opis.pdf`.
+:::
+:::
+
+::: notes
+Pułapka: bez guess_max read_excel zgaduje typ kolumny z pierwszych 1000 wierszy. W bank kolumny kontakt i wynik_poprz są tam puste, więc R uznaje je za logiczne i gubi kody 1/2 (kontakt zamienia się w TRUE). guess_max = 50000 każe sprawdzić wszystkie wiersze. Morał: po wczytaniu zawsze glimpse() i patrzymy, czy typy mają sens.
+:::
+
+## Pytania do danych bank {.smaller .w-dense}
+
+Zanim napiszemy kod, ustalamy, **czego chcemy się dowiedzieć**. Na te pytania odpowiemy dziś funkcjami z tidyverse:
+
+| # | Pytanie | Czego użyjemy |
+|:-:|--------------------|---------|
+| 1 | Ilu klientów w wieku 60+ ma kredyt hipoteczny? | `filter()` |
+| 2 | Czy klienci z wyższym wykształceniem mają wyższe saldo? | `summarise(.by = )` |
+| 3 | Kto częściej zakłada lokatę: klienci z hipoteką czy bez niej? | `summarise(.by = )` |
+| 4 | W których zawodach kampania była najskuteczniejsza? | `left_join()` ze słownikiem zawodów |
+
+**Tak samo z Twoimi danymi:** najpierw pytania, potem kod. Pytanie podpowiada czasownik.
+
+::: notes
+Wracamy do tych pytań na slajdzie „Bank: odpowiedzi na nasze pytania” pod koniec bloku B.
+:::
+
+## Potok `|>`: „a potem” {.smaller}
 
 ::: {.columns}
 ::: {.column width="50%"}
-Głosujemy w **Poll Everywhere**:
+Zamiast zagnieżdżać funkcje jedna w drugiej:
 
-- A. `45.67`
-- B. `NA`
-- C. błąd
-- D. `137`
+```r
+arrange(select(filter(bank, wiek > 60),
+               wiek, saldo), desc(saldo))
+```
+
+piszemy kroki **po kolei**:
+
+```r
+bank |>
+  filter(wiek > 60) |>
+  select(wiek, saldo) |>
+  arrange(desc(saldo))
+```
+
+„Weź bank, **a potem** zostaw klientów 60+, **a potem** zostaw wiek i saldo, **a potem** posortuj malejąco po saldzie.”
 :::
 ::: {.column width="50%"}
-::: {.reveal-box}
-<button class="w-btn" data-reveal-target="ans-warmup">Pokaż odpowiedź</button>
-::: {#ans-warmup .w-hidden .w-feedback .ok}
-**B. `NA`**. Jeden brak danych „psuje” średnią. Poprawka: `mean(wiek, na.rm = TRUE)` daje `45.67`.
-:::
-:::
-:::
-:::
+- skrót klawiszowy: **`Ctrl + Shift + M`**
+- `|>` przekazuje wynik jako **pierwszy argument** kolejnej funkcji
+- w starszym kodzie i u AI zobaczysz `%>%`: działa tak samo
 
-<!-- Tu można wkleić aktywność Poll Everywhere, np.:
-<iframe src="https://embed.polleverywhere.com/multiple_choice_polls/TWOJ_KOD?controls=none&short_poll=true" width="800" height="500" frameborder="0"></iframe>
--->
+::: {.callout-warning}
+## Wynik trzeba zapisać
+Potok tylko **wyświetla** wynik. Żeby go zachować, przypisz go do obiektu:
+
+```r
+seniorzy <- bank |>
+  filter(wiek > 60)
+```
+:::
+:::
+:::
 
 ::: notes
-Najpierw głosowanie, potem przycisk. Pytanie wraca w karcie wyjścia.
+Ustawienie: Tools → Global Options → Code → „Use native pipe operator”, wtedy Ctrl+Shift+M wstawia |> zamiast %>%.
 :::
 
 ## Pięć czasowników dplyr {.smaller}
 
 ::: {.columns}
 ::: {.column width="55%"}
-| Czasownik | Co robi | Excel |
+| Czasownik | Co robi | W Excelu |
 |---|---|---|
 | `filter()` | wybiera **wiersze** | filtr |
-| `select()` | wybiera **kolumny** | ukryj kolumny |
-| `mutate()` | dodaje **nową kolumnę** | nowa formuła |
-| `summarise()` | **podsumowuje** | tabela przestawna |
+| `select()` | wybiera **kolumny** | ukrycie kolumn |
+| `mutate()` | dodaje **nową kolumnę** | nowa kolumna z formułą |
 | `arrange()` | **sortuje** | sortowanie |
+| `summarise()` | **podsumowuje** | tabela przestawna |
 :::
 ::: {.column width="45%"}
-Potok `|>` czytamy jako **„a potem”**:
+Wszystkie działają tak samo:
 
+1. pierwszy argument to **tabela** (podaje ją potok)
+2. kolumny piszemy **bez cudzysłowu** i bez `bank$`
+3. wynikiem jest **nowa tabela**, oryginał się nie zmienia
+
+W bloku A cztery pierwsze, `summarise()` w bloku B.
+:::
+:::
+
+## `filter()`: wybór wierszy {.smaller}
+
+::: {.columns}
+::: {.column width="52%"}
 ```r
-bank |>
-  filter(hipoteka == "tak") |>
-  select(wiek, saldo) |>
-  arrange(desc(saldo))
+# pytanie 1: klienci 60+ z hipoteką (przecinek = i)
+bank |> filter(wiek > 60, hipoteka == "tak")
+#> # A tibble: 82 × 17
+
+# jedna z listy wartości
+bank |> filter(wykszt %in% c("srednie", "wyzsze"))
+#> # A tibble: 36,503 × 17
+
+# braki danych
+bank |> filter(is.na(wykszt))
+#> # A tibble: 1,857 × 17
+```
+:::
+::: {.column width="48%"}
+| Zapis | Znaczenie |
+|---|---|
+| `==`, `!=` | równe, różne |
+| `>`, `>=`, `<`, `<=` | porównania |
+| `,` albo `&` | i (oba warunki) |
+| `|` | lub (choć jeden) |
+| `%in% c(...)` | jedna z wartości |
+| `is.na(x)`, `!is.na(x)` | brak / nie brak |
+
+::: {.callout-warning}
+## Dwa najczęstsze błędy
+`filter(wiek = 60)` → potrzeba `==`<br>
+`filter(wykszt == NA)` → potrzeba `is.na(wykszt)`
+:::
+:::
+:::
+
+## Pytania do zbioru filmy {.smaller .w-dense}
+
+`data/filmy.csv`: 2 961 filmów: tytuł, gatunek (po angielsku), reżyser, rok, czas (min), budżet i przychód (USD), liczba głosów i ocena IMDb (1–10). W zadaniach odpowiesz na pytania:
+
+| Pytanie | Zadanie |
+|--------------------|:----:|
+| Ile jest komedii? Ile filmów nakręconych po 2000 roku ma ocenę co najmniej 8? | 1 |
+| Które filmy przyniosły największy zysk, a które największą stratę? | 2 |
+| Który gatunek jest najwyżej oceniany? Czy starsze filmy mają wyższe oceny? | 3 |
+| Których gatunków brakuje w polskim słowniku gatunków? | 4 |
+| Który reżyser ma najwyższe oceny? Czy duży budżet oznacza lepsze oceny? | zadanie z AI |
+
+Zanim zaczniesz, zgadnij odpowiedzi, a potem sprawdź intuicję.
+
+## Zadanie 1: wczytaj filmy i filtruj {.smaller}
+
+<span class="w-tag">Zadanie · filmy</span>
+
+<div class="w-timer" data-widget="timer" data-minutes="10"></div>
+
+1. Wczytaj plik do obiektu `filmy` funkcją `read_csv()` i obejrzyj go `glimpse()`. Ile jest filmów? Które kolumny są tekstowe?
+2. Ile jest komedii (`"Comedy"`)?
+3. Ile filmów nakręconych po 2000 roku ma ocenę co najmniej 8?
+4. Ile dramatów (`"Drama"`) i kryminałów (`"Crime"`) trwa dłużej niż 150 minut?
+5. Wypisz filmy, które wyreżyserował `"Christopher Nolan"`. Który ma najwyższą ocenę?
+
+<button class="w-btn w-ghost w-small" data-reveal-target="ans-z1">Pokaż rozwiązanie</button>
+
+::: {#ans-z1 .w-hidden}
+```r
+filmy <- read_csv("data/filmy.csv")
+glimpse(filmy)                       # 2 961 filmów; tekstowe: tytul, gatunek, rezyser
+filmy |> filter(gatunek == "Comedy")                                   # 848
+filmy |> filter(rok > 2000, ocena >= 8)                                # 68
+filmy |> filter(gatunek %in% c("Drama", "Crime"), czas_trwania > 150)  # 50
+filmy |> filter(rezyser == "Christopher Nolan")      # 8 filmów, najwyżej: The Dark Knight (9)
+```
+:::
+
+::: notes
+Liczbę wierszy widać w pierwszej linii wyniku: # A tibble: 848 × 9. Kto skończy wcześniej: nrow() albo count().
+:::
+
+## `select()`: wybór kolumn {.smaller}
+
+::: {.columns}
+::: {.column width="50%"}
+```r
+bank |> select(wiek, wykszt, saldo)
+#> # A tibble: 45,211 × 3
+#>    wiek wykszt  saldo
+#>   <dbl> <chr>   <dbl>
+#> 1    58 wyzsze   2143
+#> 2    44 srednie    29
+#> 3    33 srednie     2
+#> # ℹ 45,208 more rows
 ```
 
-„Weź bank, **a potem** zostaw klientów z hipoteką, **a potem** zostaw wiek i saldo, **a potem** posortuj malejąco po saldzie.”
+Zmiana nazwy przy okazji: `select(wiek, wyksztalcenie = wykszt)`
+:::
+::: {.column width="50%"}
+| Zapis | Wybiera |
+|---|---|
+| `select(wiek, saldo)` | wymienione kolumny |
+| `select(wiek:saldo)` | od `wiek` do `saldo` |
+| `select(-kontakt)` | wszystkie oprócz `kontakt` |
+| `select(starts_with("licz"))` | nazwy zaczynające się od „licz” |
+
+`rename(nowa = stara)` zmienia nazwę i zostawia wszystkie kolumny.
+:::
+:::
+
+## `mutate()`: nowe kolumny {.smaller}
+
+::: {.columns}
+::: {.column width="55%"}
+```r
+bank |>
+  mutate(
+    saldo_tys = saldo / 1000,
+    grupa_wieku = case_when(
+      wiek < 30 ~ "do 30",
+      wiek < 50 ~ "30-49",
+      .default  = "50+"
+    )
+  ) |>
+  select(wiek, saldo, saldo_tys, grupa_wieku)
+#>    wiek saldo saldo_tys grupa_wieku
+#> 1    58  2143     2.14  50+
+#> 2    44    29     0.029 30-49
+#> 3    33     2     0.002 30-49
+#> 4    47  1506     1.51  30-49
+```
+:::
+::: {.column width="45%"}
+- nazwa **nowa** → tworzy kolumnę, nazwa **istniejąca** → nadpisuje ją
+**Przydatne funkcje:**
+
+| Funkcja | Do czego |
+|---|---|
+| `round(x, 1)` | zaokrąglenie |
+| `if_else(warunek, tak, nie)` | dwie kategorie |
+| `case_when(... ~ ...)` | wiele kategorii, sprawdzane po kolei |
+:::
+:::
+
+::: notes
+case_when sprawdza warunki od góry: 44 lata nie łapie się na < 30, łapie się na < 50. Dlatego nie trzeba pisać wiek >= 30 & wiek < 50.
+:::
+
+## `arrange()`: sortowanie {.smaller}
+
+::: {.columns}
+::: {.column width="50%"}
+```r
+bank |>
+  arrange(desc(saldo)) |>
+  select(wiek, wykszt, saldo)
+#>    wiek wykszt   saldo
+#> 1    51 wyzsze  102127
+#> 2    59 wyzsze   98417
+#> 3    84 srednie  81204
+#> # ℹ 45,208 more rows
+```
+
+- domyślnie rosnąco, `desc()` → malejąco
+- kilka kolumn: `arrange(wykszt, desc(saldo))`
+:::
+::: {.column width="50%"}
+**Pierwsze / największe wiersze:**
+
+```r
+bank |> slice_max(saldo, n = 3)
+bank |> slice_min(wiek, n = 5)
+bank |> slice_head(n = 10)
+```
+
+::: {.callout-tip}
+## Remisy
+`slice_max(saldo, n = 3)` na danych bank zwraca **4** wiersze, bo dwóch klientów ma identyczne saldo. Bez remisów: `with_ties = FALSE`.
+:::
 :::
 :::
 
 ## Budowniczy potoku {.w-interactive}
 
-<span class="w-tag">Przykład interaktywny</span> Włączaj kolejne kroki i obserwuj, jak zmienia się tabela.
+<span class="w-tag">Przykład interaktywny</span> Włączaj kolejne kroki i obserwuj, jak zmienia się tabela (12 klientów z `bank`).
 
 <div class="w-pipeline" id="pipeline"></div>
 
 ::: notes
-Zacznij od samego filter, potem dokładaj kroki. Zapytaj: dlaczego po summarise znikają wiek i hipoteka?
+Zacznij od samego filter, potem dokładaj kroki. Zapytaj: dlaczego po summarise znikają wiek i hipoteka? To zapowiedź bloku B.
 :::
 
-## Sprawdź się: który czasownik? {.w-interactive}
+## Głosowanie: który czasownik? {.smaller}
+
+::: {.columns}
+::: {.column width="55%"}
+Wracamy do aplikacji z quizem, **ten sam adres** co na początku zajęć:
+
+::: {style="font-size:1.6em; font-weight:bold; color:#6B5CE0; margin:0.4em 0;"}
+[ADRES-QUIZU]
+:::
+
+10 krótkich sytuacji z danymi `bank`. Do każdej wybierz czasownik: `filter()`, `select()`, `mutate()`, `summarise()` albo `arrange()`.
+:::
+::: {.column width="45%"}
+Przykład:
+
+> *Chcę zobaczyć tylko klientów z hipoteką.*
+
+Po każdym pytaniu patrzymy na wyniki grupy. Gdy zdania są podzielone, wyjaśniam różnicę na przykładzie.
+:::
+:::
+
+::: notes
+W widoku prowadzącego: „Zmień quiz” → „Zjazd 2: który czasownik?” → „Zacznij”. Jeśli aplikacja nie działa, następny slajd to ten sam quiz w prezentacji.
+:::
+
+## Wersja zapasowa: który czasownik? {.w-interactive}
 
 <span class="w-tag">Sprawdź się</span> Wylosuj zadanie i wybierz funkcję, która je wykona.
 
 <div class="w-quiz" id="verbquiz"></div>
+
+## Zadanie 2: nowe kolumny i sortowanie {.smaller}
+
+<span class="w-tag">Zadanie · filmy</span>
+
+<div class="w-timer" data-widget="timer" data-minutes="15"></div>
+
+Zbuduj **jeden potok** i zapisz wynik do obiektu `filmy2`:
+
+1. Zostaw kolumny `tytul`, `gatunek`, `rok`, `budzet`, `przychod`, `ocena`.
+2. Dodaj kolumnę `zysk_mln`: (przychód − budżet) w milionach USD.
+3. Dodaj kolumnę `dekada`, np. 1997 → 1990. Podpowiedź: `rok %/% 10 * 10` (`%/%` to dzielenie bez reszty).
+4. Dodaj kolumnę `ocena_slowna`: „świetny” dla oceny od 8, „dobry” od 6, „słaby” dla pozostałych.
+
+Potem na `filmy2`: (a) 5 filmów z największym zyskiem, (b) 3 filmy z największą stratą, (c) ile jest filmów „świetnych”? (`count(ocena_slowna)`)
+
+<button class="w-btn w-ghost w-small" data-reveal-target="ans-z2">Pokaż rozwiązanie</button>
+
+::: {#ans-z2 .w-hidden}
+```r
+filmy2 <- filmy |>
+  select(tytul, gatunek, rok, budzet, przychod, ocena) |>
+  mutate(zysk_mln = (przychod - budzet) / 1e6,          # 1e6 = 1 000 000
+         dekada = rok %/% 10 * 10,
+         ocena_slowna = case_when(ocena >= 8 ~ "świetny", ocena >= 6 ~ "dobry", .default = "słaby"))
+filmy2 |> slice_max(zysk_mln, n = 5)   # Avatar, Jurassic World, Titanic, Star Wars IV, E.T.
+filmy2 |> slice_min(zysk_mln, n = 3)   # John Carter (−191 mln), The Polar Express, Battleship
+filmy2 |> count(ocena_slowna)          # dobry 1910, słaby 904, świetny 147
+```
+:::
+
+## Podsumowanie bloku A {.smaller}
+
+::: {.columns}
+::: {.column width="50%"}
+```r
+wynik <- dane |>
+  filter(warunek) |>             # wiersze
+  select(kolumna1, kolumna2) |>  # kolumny
+  mutate(nowa = wzór) |>         # nowe kolumny
+  arrange(desc(nowa))            # kolejność
+```
+:::
+::: {.column width="50%"}
+- jeden czasownik = jeden krok
+- uruchamiaj potok **kawałkami** (zaznacz fragment i `Ctrl + Enter`), żeby zobaczyć, co robi każdy krok
+- po każdym `filter()` sprawdź, czy liczba wierszy ma sens
+:::
+:::
+
+**Przerwa: 15 minut**
+
+<div class="w-timer" data-widget="timer" data-minutes="15"></div>
+
+# Blok B: podsumowania w grupach i złączenia {background-color="#1E252D"}
+
+## `summarise()`: podsumowanie tabeli {.smaller}
+
+::: {.columns}
+::: {.column width="55%"}
+```r
+bank |>
+  summarise(
+    liczba        = n(),
+    srednie_saldo = mean(saldo),
+    mediana_wieku = median(wiek)
+  )
+#>   liczba srednie_saldo mediana_wieku
+#>    <int>         <dbl>         <dbl>
+#> 1  45211         1362.            39
+```
+
+Cała tabela zamienia się w **jeden wiersz**. Zostają tylko kolumny, które utworzyliśmy.
+:::
+::: {.column width="45%"}
+| Funkcja | Wynik |
+|---|---|
+| `n()` | liczba wierszy |
+| `mean()`, `median()` | średnia, mediana |
+| `sum()`, `min()`, `max()` | suma, min, max |
+| `n_distinct()` | liczba różnych wartości |
+| `mean(wynik == "tak")` | **odsetek** spełniających warunek |
+
+Braki danych: jak na zjeździe 1, `mean(x, na.rm = TRUE)`.
+:::
+:::
+
+## Podsumowanie w grupach: `.by` {.smaller}
+
+::: {.columns}
+::: {.column width="55%"}
+```r
+bank |>
+  summarise(
+    liczba        = n(),
+    srednie_saldo = round(mean(saldo)),
+    .by = wykszt
+  ) |>
+  arrange(desc(srednie_saldo))
+#>   wykszt     liczba srednie_saldo
+#> 1 wyzsze      13301          1758
+#> 2 <NA>         1857          1527
+#> 3 podstawowe   6851          1251
+#> 4 srednie     23202          1155
+```
+
+Jeden wiersz **na każdą grupę**. To jest tabela przestawna z Excela.
+
+**Pytanie 2:** tak, klienci z wyższym wykształceniem mają średnio najwyższe saldo.
+:::
+::: {.column width="45%"}
+Kilka zmiennych grupujących:
+
+```r
+summarise(..., .by = c(wykszt, hipoteka))
+```
+
+Same liczebności, krócej:
+
+```r
+bank |> count(wykszt, sort = TRUE)
+```
+
+::: {.callout-note}
+## Ten sam wynik, starszy zapis
+W książkach i u AI zobaczysz:
+
+```r
+bank |>
+  group_by(wykszt) |>
+  summarise(liczba = n())
+```
+
+Działa tak samo. `.by` jest nowsze i nie zostawia „ukrytego” grupowania.
+:::
+:::
+:::
 
 ## Ułóż potok {.w-interactive}
 
@@ -132,11 +663,79 @@ Przesuwaj linie strzałkami.
 Ważne: filter przed summarise, bo po podsumowaniu kolumny wiek już nie ma. arrange na końcu, bo srednie_saldo powstaje dopiero w summarise.
 :::
 
+## Zadanie 3: filmy w grupach {.smaller}
+
+<span class="w-tag">Zadanie · filmy</span>
+
+<div class="w-timer" data-widget="timer" data-minutes="15"></div>
+
+1. Dla każdego gatunku policz: liczbę filmów, średnią ocenę (zaokrągloną do 2 miejsc) i medianę budżetu w mln USD.
+2. Zostaw tylko gatunki, które mają co najmniej 30 filmów, i posortuj je od najwyżej ocenianego. Który gatunek wygrywa, a który jest ostatni?
+3. Na `filmy2` z zadania 2: ile filmów i jaka średnia ocena w każdej dekadzie? Czy stare filmy mają wyższe oceny? Dlaczego tak może być?
+4. Dla chętnych: którzy reżyserzy mają w zbiorze najwięcej filmów? (`count()`)
+
+<button class="w-btn w-ghost w-small" data-reveal-target="ans-z3">Pokaż rozwiązanie</button>
+
+::: {#ans-z3 .w-hidden}
+```r
+filmy |>
+  summarise(liczba = n(), srednia_ocena = round(mean(ocena), 2),
+            mediana_budzetu_mln = median(budzet) / 1e6, .by = gatunek) |>
+  filter(liczba >= 30) |>
+  arrange(desc(srednia_ocena))          # Biography 7.11 ... Horror 5.83
+filmy2 |> summarise(liczba = n(), srednia_ocena = round(mean(ocena), 2), .by = dekada) |>
+  arrange(dekada)                       # lata 30.: 8.02 (6 filmów), lata 2000.: 6.25 (1326 filmów)
+filmy |> count(rezyser, sort = TRUE)    # Spielberg 23, Eastwood 19, Scorsese i Burton po 16
+```
+Stare filmy w zbiorze to głównie klasyki, które „przetrwały” (efekt przeżycia), a z nowych są wszystkie, także słabe.
+:::
+
+::: notes
+Pytanie 3 to dobry moment na rozmowę o interpretacji: liczba filmów w dekadzie jest bardzo różna, a średnia z 6 filmów to nie to samo co średnia z 1326.
+:::
+
 ## Znajdź błąd {.w-interactive}
 
 <span class="w-tag">Sprawdź się</span> Kliknij linię, w której jest błąd. Każde losowanie to inny typowy problem.
 
 <div class="w-bug" id="bughunt"></div>
+
+## Złączenia: po co? {.smaller}
+
+::: {.columns}
+::: {.column width="50%"}
+W `bank` kolumna `praca` ma **kody** 1–10. Ich znaczenie jest w osobnej tabeli (słowniku) `zawody.csv`:
+
+```r
+zawody <- read_csv("data/zawody.csv")
+zawody
+#>   praca zawod
+#> 1     1 urzędnik
+#> 2     2 bezrobotny
+#> 3     3 manager
+#> 4     4 pokojówka
+#> # ℹ 6 more rows
+```
+
+Złączenie dopisuje do każdego klienta nazwę zawodu, dopasowując wiersze po **kluczu** `praca`.
+:::
+::: {.column width="50%"}
+```r
+bank |>
+  left_join(zawody, by = join_by(praca)) |>
+  count(zawod, sort = TRUE)
+#>    zawod               n
+#>  1 korporacja       9732
+#>  2 manager          9458
+#>  3 technik          7597
+#>  4 urzędnik         5171
+#>  5 usługi           5092
+#> # ℹ 6 more rows
+```
+
+Działa jak `WYSZUKAJ.PIONOWO` w Excelu, ale dla całej tabeli naraz.
+:::
+:::
 
 ## Złączenia na kolorach {.w-interactive}
 
@@ -145,27 +744,330 @@ Ważne: filter przed summarise, bo po podsumowaniu kolumny wiek już nie ma. arr
 <div class="w-join" id="joins"></div>
 
 ::: notes
-Najczęściej w praktyce: left_join. Pokaż, że klient z oddziałem 4 dostaje NA, a oddział w Gdańsku znika.
+Najczęściej w praktyce: left_join. Pokaż, że klient z oddziałem 4 dostaje NA, a oddział w Gdańsku znika. anti_join przydaje się do sprawdzania, czego brakuje w słowniku.
 :::
 
-## Blok AI: Gemini pisze, Ty sprawdzasz {.smaller}
+## Złączenia: ściągawka {.smaller}
 
-**Szablon promptu** (do skopiowania):
+| Funkcja | Co zostaje | Kiedy |
+|---|---|---|
+| `left_join(x, y)` | wszystkie wiersze `x`, braki z `y` jako `NA` | **najczęściej**: dopisanie informacji ze słownika |
+| `inner_join(x, y)` | tylko wiersze z parą w obu tabelach | gdy interesują nas tylko dopasowane |
+| `full_join(x, y)` | wszystko z obu tabel | łączenie dwóch list |
+| `anti_join(x, y)` | wiersze `x` **bez** pary w `y` | kontrola: czego brakuje w słowniku? |
 
-```text
-Pracuję w R z pakietem tidyverse. Moje dane `bank` mają kolumny:
-<wklej wynik glimpse(bank)>
+::: {.callout-warning}
+## Po złączeniu zawsze sprawdź liczbę wierszy
+`left_join()` powinien zostawić tyle wierszy, ile było w `x`. Jeśli jest ich **więcej**, to w słowniku klucz się powtarza i część wierszy się zdublowała.
 
-Cel: <co ma wyjść, np. średnie saldo w grupach wykształcenia, malejąco>.
-Ograniczenia: użyj potoku |>, bez pętli, dodaj komentarze po polsku.
-Na końcu napisz, jak mogę sprawdzić, że wynik jest poprawny.
+Gdy kolumny klucza nazywają się inaczej: `join_by(praca == kod_zawodu)`.
+:::
+
+## Zadanie 4: polskie nazwy gatunków {.smaller}
+
+<span class="w-tag">Zadanie · filmy</span>
+
+<div class="w-timer" data-widget="timer" data-minutes="12"></div>
+
+Plik `data/gatunki.csv` to słownik: `gatunek` (po angielsku) → `gatunek_pl`.
+
+1. Wczytaj słownik do obiektu `gatunki` i obejrzyj go.
+2. Dołącz polskie nazwy do `filmy` funkcją `left_join()`. Czy liczba wierszy się zgadza?
+3. Ile filmów nie dostało polskiej nazwy (`is.na(gatunek_pl)`)?
+4. Użyj `anti_join()`, żeby sprawdzić, których gatunków brakuje w słowniku.
+5. Policz filmy według `gatunek_pl`. Który gatunek ze słownika nie występuje w filmach?
+
+<button class="w-btn w-ghost w-small" data-reveal-target="ans-z4">Pokaż rozwiązanie</button>
+
+::: {#ans-z4 .w-hidden}
+```r
+gatunki <- read_csv("data/gatunki.csv")
+filmy_pl <- filmy |> left_join(gatunki, by = join_by(gatunek))   # 2 961 wierszy, jak w filmy
+filmy_pl |> filter(is.na(gatunek_pl))                            # 5 filmów
+filmy |> anti_join(gatunki, by = join_by(gatunek)) |> count(gatunek)  # Musical, Thriller, Western
+filmy_pl |> count(gatunek_pl, sort = TRUE)                      # komedia 848, akcja 738, ...
+gatunki |> anti_join(filmy, by = join_by(gatunek))              # War (wojenny): brak w filmach
+```
+:::
+
+## Tabela przestawna: `pivot_wider()` {.smaller}
+
+::: {.columns}
+::: {.column width="50%"}
+Wynik `count()` jest „długi”: jedna kombinacja w wierszu.
+
+```r
+bank |> count(wykszt, hipoteka)
+#>   wykszt     hipoteka     n
+#> 1 podstawowe nie       2957
+#> 2 podstawowe tak       3894
+#> 3 srednie    nie       9164
+#> 4 srednie    tak      14038
+#> # ℹ 4 more rows
+```
+:::
+::: {.column width="50%"}
+Do raportu wygodniej „szeroko”: wartości jednej zmiennej w kolumnach.
+
+```r
+bank |>
+  count(wykszt, hipoteka) |>
+  pivot_wider(names_from = hipoteka,
+              values_from = n)
+#>   wykszt       nie   tak
+#> 1 podstawowe  2957  3894
+#> 2 srednie     9164 14038
+#> 3 wyzsze      6923  6378
+#> 4 <NA>        1037   820
 ```
 
-**Zasady:**
+Odwrotnie: `pivot_longer()`. Obie funkcje są w pakiecie `tidyr`.
+:::
+:::
 
-1. Wklejamy **strukturę** danych (`glimpse()`), nie dane osobowe.
-2. Kod od AI zawsze **uruchamiamy i sprawdzamy** na 2–3 wierszach.
-3. Jeśli czegoś nie rozumiesz, poproś: „wyjaśnij linia po linii po polsku”.
+## Bank: odpowiedzi na nasze pytania {.smaller}
+
+::: {.columns}
+::: {.column width="50%"}
+**3. Kto częściej zakłada lokatę?**
+
+```r
+bank |>
+  summarise(
+    lokata_proc = round(100 * mean(wynik == "tak"), 1),
+    .by = hipoteka)
+#>   hipoteka lokata_proc
+#> 1 tak              7.7
+#> 2 nie             16.7
+```
+
+Klienci **bez** hipoteki zakładali lokatę ponad dwa razy częściej.
+
+**1.** 82 klientów 60+ ma hipotekę. **2.** Najwyższe średnie saldo: wykształcenie wyższe (1758).
+:::
+::: {.column width="50%"}
+**4. W których zawodach kampania działała najlepiej?**
+
+```r
+bank |>
+  left_join(zawody, by = join_by(praca)) |>
+  summarise(
+    lokata_proc = round(100 * mean(wynik == "tak"), 1),
+    .by = zawod) |>
+  arrange(desc(lokata_proc))
+#>    zawod           lokata_proc
+#>  1 emeryt                 22.8
+#>  2 bezrobotny             15.5
+#>  3 manager                13.8
+#>  ...
+#> 11 korporacja              7.3
+```
+:::
+:::
+
+::: notes
+mean(wynik == "tak") to odsetek: porównanie daje TRUE/FALSE, a średnia z TRUE/FALSE to udział TRUE (zjazd 1: TRUE = 1). Dyskusja: czy z tego wynika, że warto dzwonić do emerytów? Korelacja, wielkość grup.
+:::
+
+## Zapisanie wyniku {.smaller}
+
+::: {.columns}
+::: {.column width="50%"}
+```r
+library(writexl)
+
+zestawienie <- bank |>
+  summarise(liczba = n(),
+            srednie_saldo = round(mean(saldo)),
+            .by = wykszt)
+
+write_xlsx(zestawienie, "wyniki/zestawienie.xlsx")
+write_csv2(zestawienie, "wyniki/zestawienie.csv")
+```
+:::
+::: {.column width="50%"}
+- `write_xlsx()` (pakiet `writexl`) zapisuje plik Excela
+- `write_csv2()` zapisuje CSV ze średnikiem, który polski Excel otwiera poprawnie
+- folder `wyniki` musi istnieć (utwórz go w panelu *Files*)
+- w Posit Cloud plik pobierzesz: zaznacz go w *Files* → *More* → *Export*
+:::
+:::
+
+**Dla chętnych (zadanie 5):** na `filmy2` zrób tabelę: dekady od 1980 w wierszach, `ocena_slowna` w kolumnach, w komórkach liczba filmów. Zapisz ją do Excela.
+
+<button class="w-btn w-ghost w-small" data-reveal-target="ans-z5">Pokaż rozwiązanie</button>
+
+::: {#ans-z5 .w-hidden}
+```r
+tabela <- filmy2 |> filter(dekada >= 1980) |> count(dekada, ocena_slowna) |>
+  pivot_wider(names_from = ocena_slowna, values_from = n)
+write_xlsx(tabela, "wyniki/filmy_dekady.xlsx")   # 1980: dobry 114, słaby 46, świetny 16 ...
+```
+:::
+
+# Blok AI: jak pisać prompty {background-color="#1E252D"}
+
+## AI pisze kod, ale nie widzi Twoich danych {.smaller}
+
+::: {.columns}
+::: {.column width="50%"}
+**Co AI robi dobrze:**
+
+- pisze pierwszą wersję kodu w kilka sekund
+- tłumaczy kod i komunikaty o błędach po polsku
+- podpowiada funkcje, których nie znasz
+:::
+::: {.column width="50%"}
+**Na co uważać:**
+
+- **zgaduje** nazwy kolumn i ich wartości, jeśli ich nie podasz
+- miesza stary i nowy zapis (`%>%`, `group_by`, przestarzałe `spread()`)
+- brzmi tak samo pewnie, gdy ma rację i gdy się myli
+- nie wie, co chcesz osiągnąć, jeśli tego nie napiszesz
+:::
+:::
+
+::: {.callout-important}
+## Zasada kursu
+AI pisze pierwszą wersję. **Ty** ją czytasz, uruchamiasz i sprawdzasz. Za wynik odpowiada człowiek.
+:::
+
+## Słaby i dobry prompt {.smaller}
+
+::: {.columns}
+::: {.column width="38%"}
+**Słaby:**
+
+```text
+policz średnie saldo w R
+```
+
+AI nie wie, jak nazywają się dane i kolumny, w jakich grupach liczyć, co zrobić z brakami ani jaki zapis stosujemy. Dostaniesz kod z wymyślonymi nazwami, np. `df$balance`.
+:::
+::: {.column width="62%"}
+**Dobry:**
+
+```text
+Pracuję w R z pakietem tidyverse (dplyr), używam potoku |>.
+Mam ramkę `bank` (45 tys. klientów). Wynik glimpse(bank):
+$ wiek     <dbl> 58, 44, 33, 47, ...
+$ wykszt   <chr> "wyzsze", "srednie", "srednie", NA, ...
+$ saldo    <dbl> 2143, 29, 2, 1506, ...
+$ hipoteka <chr> "tak", "tak", "tak", "tak", ...
+
+Cel: średnie saldo w każdej grupie wykształcenia, osobno dla
+klientów z hipoteką i bez; hipoteka "tak"/"nie" w kolumnach.
+Klientów bez informacji o wykształceniu pomiń.
+Użyj summarise(.by = ) zamiast group_by().
+Dodaj krótkie komentarze po polsku.
+Na końcu napisz, jak mogę sprawdzić, czy wynik jest poprawny.
+```
+:::
+:::
+
+## Anatomia dobrego promptu {.smaller .w-dense}
+
+| Element | Co napisać | Przykład |
+|--------|----------|--------------|
+| 1. **Narzędzie** | język, pakiety, styl kodu | „R, tidyverse, potok `|>`” |
+| 2. **Dane** | nazwa obiektu i **struktura**, znaczenie kodów | wynik `glimpse()`, „praca: 1 = urzędnik, 2 = bezrobotny…” |
+| 3. **Cel** | pytanie, na które szukasz odpowiedzi, i **wygląd wyniku** | „jeden wiersz na gatunek, kolumny: liczba i średnia ocena, malejąco” |
+| 4. **Zasady** | ograniczenia i wymagania | „pomiń braki”, „bez pętli”, „nie zmieniaj oryginalnej tabeli” |
+| 5. **Forma odpowiedzi** | jak ma wyglądać odpowiedź | „jeden blok kodu, komentarze po polsku, bez długich wyjaśnień” |
+| 6. **Sprawdzenie** | poproś o sposób weryfikacji | „jak sprawdzić, że wynik jest poprawny?” |
+
+Nie każdy prompt potrzebuje wszystkich sześciu elementów, ale **dane (2) i cel (3)** są zawsze obowiązkowe.
+
+## Jak pokazać AI swoje dane (bezpiecznie) {.smaller .w-dense}
+
+::: {.columns}
+::: {.column width="55%"}
+| Polecenie | Co daje AI | Kiedy |
+|---|---|---|
+| `glimpse(dane)` | nazwy, typy, pierwsze wartości | **prawie zawsze wystarczy** |
+| `names(dane)` | same nazwy kolumn | duże tabele |
+| `count(dane, kolumna)` | wszystkie wartości kategorii | gdy filtrujesz po tekście |
+| `dput(head(dane, 5))` | 5 wierszy jako kod, który AI może uruchomić | tylko dane publiczne lub zmyślone |
+:::
+::: {.column width="45%"}
+::: {.callout-warning}
+## Czego nie wklejamy
+- danych osobowych (imiona, PESEL, adresy, e-maile)
+- poufnych danych firmy
+- całych tabel
+:::
+
+Gdy dane są wrażliwe, wklej tylko **nazwy kolumn i typy**, a przykładowe wartości zmyśl.
+
+`count()` jest ważne: AI nie wie, że w kolumnie jest `"wyzsze"`, a nie `"wyższe"` czy `"tertiary"`.
+:::
+:::
+
+## Szablon promptu (do skopiowania) {.smaller}
+
+```text
+Pracuję w R z pakietem tidyverse (dplyr, tidyr). Używam potoku |> i summarise(.by = ).
+
+Moje dane to ramka `NAZWA`. Wynik glimpse(NAZWA):
+<wklej wynik glimpse()>
+
+Znaczenie kodów / ważne informacje o kolumnach:
+<np. ocena: skala 1-10, budzet w USD, gatunek po angielsku>
+
+Cel: <na jakie pytanie chcę odpowiedzieć>
+Wynik ma wyglądać tak: <jakie wiersze, jakie kolumny, sortowanie>
+
+Zasady: <np. pomiń braki danych, bez pętli, nie nadpisuj NAZWA>
+
+Odpowiedz jednym blokiem kodu z krótkimi komentarzami po polsku.
+Na końcu podaj 1-2 sposoby sprawdzenia, czy wynik jest poprawny.
+```
+
+Szablon jest też na ściągawce „Jak pisać prompty” (osobny plik HTML).
+
+::: notes
+Ikona kopiowania jest w prawym górnym rogu bloku. Słuchacze wklejają szablon do Gemini i uzupełniają.
+:::
+
+## Prompt to rozmowa, nie jedno pytanie {.smaller .w-dense}
+
+| Sytuacja | Co napisać w kolejnej wiadomości |
+|------|----------------|
+| kod daje **błąd** | „Kod zwraca błąd: `<cały komunikat>`. Popraw go.” i wklej fragment kodu, który go wywołał |
+| wynik wygląda **dziwnie** | „Spodziewałem się ok. 3 tys. wierszy, a dostałem 0. Co może być przyczyną?” |
+| **nie rozumiesz** kodu | „Wyjaśnij ten kod linia po linii, jak osobie, która zna Excela, ale nie programuje.” |
+| kod jest **za trudny** | „Uprość to. Użyj tylko filter, mutate, summarise i arrange.” |
+| **stary zapis** | „Zamiast group_by() użyj .by, zamiast spread() użyj pivot_wider().” |
+| chcesz się **nauczyć** | „Nie podawaj rozwiązania. Podpowiedz, której funkcji użyć.” |
+
+Jeśli po 2–3 poprawkach AI krąży w kółko, zacznij **nową rozmowę** z lepszym pierwszym promptem.
+
+## Sprawdź kod od AI: lista kontrolna {.smaller}
+
+::: {.columns}
+::: {.column width="55%"}
+1. **Czy rozumiem każdą linię?** Jeśli nie, poproś o wyjaśnienie.
+2. **Czy kolumny istnieją?** Porównaj z `glimpse()`.
+3. **Czy liczba wierszy ma sens?** Po `filter()` i po złączeniu.
+4. **Co z brakami danych?** Czy są pominięte celowo, czy „po cichu”?
+5. **Sprawdź jedną liczbę ręcznie**, np. jedną grupę osobnym `filter()`.
+6. **Czy nie ma przestarzałych funkcji?** `spread()`, `gather()`, `summarise_each()`, `funs()`.
+:::
+::: {.column width="45%"}
+Przykład kroku 5:
+
+```r
+# AI policzyło średnie saldo w grupach.
+# Sprawdzam jedną grupę osobno:
+bank |>
+  filter(wykszt == "wyzsze") |>
+  summarise(mean(saldo))
+#> 1758.
+```
+
+Zgadza się z tabelą od AI? Dopiero wtedy wynik trafia do raportu.
+:::
+:::
 
 ## Polowanie na błędy AI {.w-interactive}
 
@@ -177,6 +1079,83 @@ Na końcu napisz, jak mogę sprawdzić, że wynik jest poprawny.
 Odpowiedź jest przygotowana do ćwiczenia (nie jest prawdziwym zapisem rozmowy). Problem 1 to filter(wykszt != NA), który daje pustą tabelę. Problem 2 to przestarzałe spread().
 :::
 
+## Zadanie z Gemini {.smaller}
+
+<span class="w-tag">Zadanie · filmy</span>
+
+::: {.columns}
+::: {.column width="55%"}
+Odpowiedz na pytania z pomocą [Gemini](https://gemini.google.com):
+
+1. Który reżyser, mający w zbiorze co najmniej 8 filmów, ma najwyższą średnią ocenę?
+2. Które 3 filmy z budżetem co najmniej 1 mln USD miały najwyższy zwrot (przychód / budżet)?
+3. Czy filmy z budżetem od 100 mln USD mają średnio wyższe oceny niż pozostałe?
+
+**Najpierw** wpisz do Gemini słaby prompt („policz w R najlepszego reżysera”). **Potem** użyj szablonu. Porównaj odpowiedzi.
+:::
+::: {.column width="45%"}
+<div class="w-timer" data-widget="timer" data-minutes="30"></div>
+<div style="clear:both"></div>
+
+Przy każdym pytaniu:
+
+- przejdź listę kontrolną (zwłaszcza krok 5)
+- zapisz w skrypcie jako komentarz **prompt, który zadziałał**
+- zanotuj jedną rzecz, którą AI zrobiło źle albo inaczej, niż chciałeś
+
+Na koniec: odpowiedź na pytanie 1 w Poll Everywhere.
+
+<button class="w-btn w-ghost w-small" data-reveal-target="ans-ai">Pokaż wyniki</button>
+
+::: {#ans-ai .w-hidden}
+1. Christopher Nolan (8 filmów, średnio 8.43), dalej Tarantino (8.2)
+2. Snow White and the Seven Dwarfs (×92.5), The Devil Inside (×53.2), Gone with the Wind (×50)
+3. tak, choć różnica jest mała: 6.63 (294 filmy) wobec 6.36 (2 667 filmów)
+:::
+:::
+:::
+
+::: notes
+Omówienie: co AI zrobiło inaczej przy słabym prompcie? Typowo: wymyślone nazwy kolumn (director, rating), brak warunku „co najmniej 8 filmów”, przy zwrocie dzielenie przez bardzo małe budżety (dlatego próg 1 mln USD).
+:::
+
+# Podsumowanie {background-color="#1E252D"}
+
+## Ściągawka zjazdu 2 {.smaller}
+
+::: {.columns}
+::: {.column width="52%"}
+```r
+library(tidyverse)
+library(readxl)
+
+dane <- read_csv("data/plik.csv")   # lub read_excel()
+glimpse(dane)
+
+wynik <- dane |>
+  filter(warunek) |>
+  mutate(nowa = wzór) |>
+  summarise(liczba = n(),
+            srednia = mean(x, na.rm = TRUE),
+            .by = grupa) |>
+  arrange(desc(srednia))
+
+dane |> left_join(slownik, by = join_by(klucz))
+writexl::write_xlsx(wynik, "wyniki/wynik.xlsx")
+```
+:::
+::: {.column width="48%"}
+- **wiersze**: `filter()`, **kolumny**: `select()`
+- **nowe kolumny**: `mutate()` z `case_when()`
+- **kolejność**: `arrange()`, `slice_max()`
+- **zestawienia**: `summarise(.by = )`, `count()`
+- **słowniki**: `left_join()`, kontrola: `anti_join()`
+- **do raportu**: `pivot_wider()`, `write_xlsx()`
+
+Więcej: [ściągawka dplyr (Posit)](https://rstudio.github.io/cheatsheets/data-transformation.pdf), rozdział [Data transformation w R4DS](https://r4ds.hadley.nz/data-transform).
+:::
+:::
+
 ## Uruchom R w przeglądarce {.w-interactive}
 
 <span class="w-tag">Przykład interaktywny</span> Prawdziwy R (webR) działa w tej prezentacji. Pierwsze uruchomienie trwa kilkanaście sekund i wymaga internetu.
@@ -185,9 +1164,16 @@ Odpowiedź jest przygotowana do ćwiczenia (nie jest prawdziwym zapisem rozmowy)
 
 ## Na następny zjazd: Twoje dane {.smaller}
 
-1. Wczytaj swój zbiór (`read_csv()` lub `read_excel()`) i zrób `glimpse()`.
-2. Zadaj danym **jedno pytanie** i odpowiedz potokiem: `filter()` → `summarise(.by = )` → `arrange()`.
-3. Jeśli utkniesz, użyj szablonu promptu z Gemini i **sprawdź wynik** na kilku wierszach.
+::: {.columns}
+::: {.column width="55%"}
+1. Wczytaj swój zbiór (`read_csv()` lub `read_excel()`) i zrób `glimpse()`. Czy typy kolumn mają sens?
+2. Weź jedno z 3 pytań zapisanych po zjeździe 1 i odpowiedz na nie potokiem: `filter()` → `summarise(.by = )` → `arrange()`.
+3. Jeśli utkniesz: szablon promptu i lista kontrolna ze ściągawki.
 4. Zapisz wynik: `writexl::write_xlsx(wynik, "wynik.xlsx")`.
+5. Zapisz w skrypcie (jako komentarz) prompt, który pomógł najbardziej.
+:::
+::: {.column width="45%"}
+**Na zjeździe 3:** wykresy w `ggplot2`, czyli tabelę z dzisiaj zamienimy w obrazek.
 
-**Karta wyjścia** w Poll Everywhere: *„Co dziś było najmniej jasne?”* (chmura słów)
+:::
+:::

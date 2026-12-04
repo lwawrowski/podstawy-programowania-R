@@ -4,9 +4,11 @@ Interaktywne prezentacje Quarto (revealjs) w kolorach Collegium Da Vinci. Jeden 
 
 | Plik | Zjazd |
 |---|---|
-| `zjazd0_organizacja.qmd` | 0. Organizacja zajęć (dawne 00_wstep): prowadzący, cel kursu, program 4 zjazdów, narzędzia, praca między zjazdami, zasady AI |
-| `zjazd1_wprowadzenie.qmd` | 1. Wprowadzenie do R i typy danych (dawne 01_wprowadzenie + 02_typy_danych, bez slajdów o interfejsie) |
-| `zjazd2_przetwarzanie.qmd` | 2. Przetwarzanie danych (próbka z 18.11.2026) |
+| `00_organizacja.qmd` | 0. Organizacja zajęć (dawne 00_wstep): prowadzący, cel kursu, program 4 zjazdów, narzędzia, praca między zjazdami, zasady AI |
+| `01_wprowadzenie.qmd` | 1. Wprowadzenie do R, typy danych, zbiór iris i wczytywanie plików funkcjami wbudowanymi (dawne 01_wprowadzenie + 02_typy_danych, bez slajdów o interfejsie) |
+| `02_przetwarzanie.qmd` | 2. Przetwarzanie danych z tidyverse: quiz ze zjazdu 1, teoria dplyr na zbiorze `bank` przeplatana zadaniami na zbiorze `filmy`, złączenia, blok AI o pisaniu promptów (wersja z 4.12.2026; poprzednia próbka w `_archiwum/`) |
+| `02_prompty.qmd` | 2. Ściągawka dla słuchaczy: jak pisać prompty do generowania kodu w R (zwykła strona HTML, nie slajdy) |
+| `quiz/` | Quizy i ankiety na żywo w Shiny: jeden adres na cały kurs, prowadzący wybiera aktywny quiz. Quizy w `quiz/quizy/` (zjazd 1: powtórka, zjazd 2: który czasownik?, zjazd 2: karta wyjścia). Instrukcja: `quiz/README.md` |
 
 ## Jak wygenerować
 
@@ -14,7 +16,7 @@ W tym folderze (terminal RStudio lub Positron):
 
 ```
 quarto render                          # wszystkie prezentacje
-quarto render zjazd1_wprowadzenie.qmd  # jedna
+quarto render 01_wprowadzenie.qmd  # jedna
 ```
 
 Wystarczy Quarto, R ani pakiety nie są potrzebne (brak wykonywanych chunków `{r}`).
@@ -29,6 +31,15 @@ Wspólne ustawienia (motyw, czcionka, rozmiar slajdów) są w `_quarto.yml`.
 - `widgets.js` – widgety (czysty JavaScript)
 - `widgets-include.html` – dołącza `widgets.js`
 - `cdv_logo.png`, `cdv_tytul.png` – logo i grafika slajdu tytułowego z szablonu CDV 2026
+- `iris_kwiat.svg`, `iris_wykres.png` – schemat kwiatu i wykres punktowy zbioru iris (zjazd 1)
+
+## Dane (`data/`)
+
+- `iris_pl.csv` – zbiór iris „po polsku” (średnik, przecinek dziesiętny, polskie nazwy kolumn) do ćwiczenia z `read.csv2()` na zjeździe 1
+- `bank.xlsx`, `bank_opis.pdf` – klienci banku i kampania lokat (45 211 wierszy), przykłady na slajdach zjazdu 2. Wczytywać z `guess_max = 50000`, bo kolumny `kontakt` i `wynik_poprz` są puste w pierwszych 1000 wierszach
+- `zawody.csv` – słownik kodów kolumny `praca` z `bank` (przykład `left_join()`)
+- `filmy.csv` – 2 961 filmów (tytuł, gatunek, reżyser, rok, czas, budżet, przychód, głosy, ocena IMDb), zadania na zjeździe 2. Powstał z `movies.csv` z podręcznika: polskie nazwy kolumn, kodowanie UTF-8
+- `gatunki.csv` – słownik gatunków ang. → pol. do zadania ze złączeniami. Celowo brakuje w nim gatunków Musical, Thriller i Western, a jest War, którego nie ma w filmach (ćwiczenie z `anti_join()`)
 
 ## Widgety ogólne (do użycia na dowolnym slajdzie)
 

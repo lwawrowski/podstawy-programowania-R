@@ -1,0 +1,130 @@
+---
+title: "Jak pisać prompty do generowania kodu w R"
+subtitle: "Ściągawka · Zjazd 2 · Podstawy programowania w R"
+author: "Łukasz Wawrowski"
+lang: pl
+format:
+  html:
+    theme: cosmo
+    css: assets/widgets.css
+    mainfont: Arial
+    toc: false
+    embed-resources: true
+    code-copy: true
+---
+
+**Zasada kursu:** AI pisze pierwszą wersję kodu. Ty ją czytasz, uruchamiasz i sprawdzasz. Za wynik odpowiada człowiek.
+
+## 1. Sześć elementów dobrego promptu
+
+| Element | Co napisać | Przykład |
+|--------|----------|--------------|
+| 1. **Narzędzie** | język, pakiety, styl kodu | „R, tidyverse, potok `|>`” |
+| 2. **Dane** | nazwa obiektu, jego **struktura**, znaczenie kodów | wynik `glimpse()`, „praca: 1 = urzędnik, 2 = bezrobotny…” |
+| 3. **Cel** | pytanie, na które szukasz odpowiedzi, i **wygląd wyniku** | „jeden wiersz na gatunek, kolumny: liczba i średnia ocena, malejąco” |
+| 4. **Zasady** | ograniczenia i wymagania | „pomiń braki”, „bez pętli”, „nie zmieniaj oryginalnej tabeli” |
+| 5. **Forma odpowiedzi** | jak ma wyglądać odpowiedź | „jeden blok kodu, komentarze po polsku” |
+| 6. **Sprawdzenie** | poproś o sposób weryfikacji | „jak sprawdzić, że wynik jest poprawny?” |
+
+**Dane (2) i cel (3) są zawsze obowiązkowe.** Bez nich AI zgaduje nazwy kolumn i to, o co Ci chodzi.
+
+## 2. Szablon do skopiowania
+
+```text
+Pracuję w R z pakietem tidyverse (dplyr, tidyr). Używam potoku |> i summarise(.by = ).
+
+Moje dane to ramka `NAZWA`. Wynik glimpse(NAZWA):
+<wklej wynik glimpse()>
+
+Znaczenie kodów / ważne informacje o kolumnach:
+<np. ocena: skala 1-10, budzet w USD, gatunek po angielsku>
+
+Cel: <na jakie pytanie chcę odpowiedzieć>
+Wynik ma wyglądać tak: <jakie wiersze, jakie kolumny, sortowanie>
+
+Zasady: <np. pomiń braki danych, bez pętli, nie nadpisuj NAZWA>
+
+Odpowiedz jednym blokiem kodu z krótkimi komentarzami po polsku.
+Na końcu podaj 1-2 sposoby sprawdzenia, czy wynik jest poprawny.
+```
+
+## 3. Przykład: słaby i dobry prompt
+
+**Słaby**
+
+```text
+policz średnie saldo w R
+```
+
+AI nie zna nazw danych ani kolumn, nie wie, w jakich grupach liczyć ani co zrobić z brakami. Odpowie kodem z wymyślonymi nazwami, np. `df$balance`.
+
+**Dobry**
+
+```text
+Pracuję w R z pakietem tidyverse (dplyr), używam potoku |>.
+Mam ramkę `bank` (45 tys. klientów). Wynik glimpse(bank):
+$ wiek     <dbl> 58, 44, 33, 47, ...
+$ wykszt   <chr> "wyzsze", "srednie", "srednie", NA, ...
+$ saldo    <dbl> 2143, 29, 2, 1506, ...
+$ hipoteka <chr> "tak", "tak", "tak", "tak", ...
+
+Cel: średnie saldo w każdej grupie wykształcenia, osobno dla
+klientów z hipoteką i bez; hipoteka "tak"/"nie" w kolumnach.
+Klientów bez informacji o wykształceniu pomiń.
+Użyj summarise(.by = ) zamiast group_by().
+Dodaj krótkie komentarze po polsku.
+Na końcu napisz, jak mogę sprawdzić, czy wynik jest poprawny.
+```
+
+## 4. Jak pokazać AI swoje dane
+
+| Polecenie w R | Co daje AI | Kiedy |
+|---|---|---|
+| `glimpse(dane)` | nazwy, typy i pierwsze wartości kolumn | prawie zawsze wystarczy |
+| `names(dane)` | same nazwy kolumn | bardzo szerokie tabele |
+| `count(dane, kolumna)` | wszystkie wartości kategorii i ich liczebności | gdy filtrujesz po tekście (`"wyzsze"` czy `"wyższe"`?) |
+| `dput(head(dane, 5))` | 5 wierszy w postaci kodu, który AI może uruchomić | **tylko** dane publiczne albo zmyślone |
+
+::: {.callout-warning}
+## Czego nie wklejamy do czatu
+Danych osobowych (imiona, nazwiska, PESEL, adresy, e-maile, numery telefonów), poufnych danych firmy ani całych tabel.
+Gdy dane są wrażliwe, podaj tylko nazwy kolumn i typy, a przykładowe wartości zmyśl.
+:::
+
+## 5. Prompt to rozmowa
+
+| Sytuacja | Co napisać w kolejnej wiadomości |
+|---|---|
+| kod daje **błąd** | „Kod zwraca błąd: `<cały komunikat>`. Popraw go.” i wklej fragment kodu, który go wywołał |
+| wynik wygląda **dziwnie** | „Spodziewałem się ok. 3 tys. wierszy, a dostałem 0. Co może być przyczyną?” |
+| **nie rozumiesz** kodu | „Wyjaśnij ten kod linia po linii, jak osobie, która zna Excela, ale nie programuje.” |
+| kod jest **za trudny** | „Uprość to. Użyj tylko filter, mutate, summarise i arrange.” |
+| **stary zapis** | „Zamiast group_by() użyj .by, zamiast spread() użyj pivot_wider().” |
+| chcesz się **nauczyć** | „Nie podawaj rozwiązania. Podpowiedz, której funkcji użyć.” |
+| AI **krąży w kółko** | zacznij nową rozmowę z lepszym pierwszym promptem |
+
+## 6. Lista kontrolna: zanim użyjesz kodu od AI
+
+- [ ] **Rozumiem każdą linię.** Jeśli nie, proszę o wyjaśnienie.
+- [ ] **Kolumny istnieją.** Porównałem nazwy z `glimpse()`.
+- [ ] **Liczba wierszy ma sens** po `filter()` i po złączeniu (`left_join()` nie może dodać wierszy).
+- [ ] **Wiem, co dzieje się z brakami danych** (`NA`): czy są pominięte celowo, czy „po cichu”.
+- [ ] **Sprawdziłem jedną liczbę ręcznie**, np. jedną grupę osobnym `filter()` i `summarise()`.
+- [ ] **Brak przestarzałych funkcji**: `spread()`, `gather()`, `summarise_each()`, `mutate_each()`, `funs()`.
+- [ ] **Zapisałem prompt** jako komentarz w skrypcie, żeby wiedzieć, skąd jest kod.
+
+```r
+# Sprawdzenie jednej grupy "na piechotę":
+bank |>
+  filter(wykszt == "wyzsze") |>
+  summarise(srednie_saldo = mean(saldo))
+# Czy wynik zgadza się z wierszem "wyzsze" w tabeli od AI?
+```
+
+## 7. Przydatne prośby do AI
+
+- „Dodaj do kodu komentarze po polsku, linijka po linijce.”
+- „Napisz to samo bez potoku, krok po kroku, z obiektami pośrednimi.” (łatwiej sprawdzić każdy krok)
+- „Jakie mogą być pułapki w tym kodzie dla moich danych?”
+- „Co oznacza ten komunikat ostrzeżenia: `<ostrzeżenie>`?”
+- „Zaproponuj 3 pytania, na które mogę odpowiedzieć tymi danymi.” (do pracy na własnych danych)

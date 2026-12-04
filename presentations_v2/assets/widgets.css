@@ -176,3 +176,7 @@
 .reveal .w-dftable th.w-colsel { background: var(--cdv-purple); color: var(--cdv-navy); }
 .w-df-grid .w-choice { font-size: 0.8em; padding: 4px 10px; margin: 3px 0; }
 .reveal section .w-df-grid pre.w-code { font-size: 0.75em; }
+
+/* gęstsze slajdy z dużymi tabelami (zjazd 2: blok AI) */
+.reveal section.w-dense table { font-size: 0.82em; }
+.reveal section.w-dense td, .reveal section.w-dense th { padding: 0.25em 0.45em; }

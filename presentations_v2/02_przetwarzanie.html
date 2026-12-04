@@ -715,6 +715,9 @@ background: var(--cdv-purple); padding: 4px 12px; border-radius: 4px; }
 .reveal .w-dftable th.w-colsel { background: var(--cdv-purple); color: var(--cdv-navy); }
 .w-df-grid .w-choice { font-size: 0.8em; padding: 4px 10px; margin: 3px 0; }
 .reveal section .w-df-grid pre.w-code { font-size: 0.75em; }
+
+.reveal section.w-dense table { font-size: 0.82em; }
+.reveal section.w-dense td, .reveal section.w-dense th { padding: 0.25em 0.45em; }
 </style>
   <style type="text/css">.reveal
 div.sourceCode
@@ -1219,9 +1222,9 @@ margin-right: 0; }
 <h2></h2>
 <p><img role="img" aria-label="Collegium Da Vinci" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA8AAAACXCAYAAADatTJJAAAWfmNhQlgAABZ+anVtYgAAAB5qdW1kYzJwYQARABCAAACqADibcQNjMnBhAAAAFlhqdW1iAAAAR2p1bWRjMm1hABEAEIAAAKoAOJtxA3VybjpjMnBhOjY4ZDM3OWU2LTNkYWItNDg4Mi05MjUwLWQ4OWJhZTA0N2NhMQAAAAOTanVtYgAAAClqdW1kYzJhcwARABCAAACqADibcQNjMnBhLmFzc2VydGlvbnMAAAAAuGp1bWIAAABEanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5pbmdyZWRpZW50LnYzAAAAABhjMnNoY2AMQqQ7SeiL1pmyxkeinQAAAGxjYm9yo2lkYzpmb3JtYXRpaW1hZ2UvcG5namluc3RhbmNlSUR4LHhtcDppaWQ6NzhiOTY5MGItYjMwOC00MWU4LWE5MjItYTJlMzJkZTExMjdibHJlbGF0aW9uc2hpcGhwYXJlbnRPZgAAAeJqdW1iAAAAQWp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuYWN0aW9ucy52MgAAAAAYYzJzaOq8e5YYH8iQelY9+EUOolMAAAGZY2JvcqJnYWN0aW9uc4KiZmFjdGlvbmtjMnBhLm9wZW5lZGpwYXJhbWV0ZXJzoWtpbmdyZWRpZW50c4GiY3VybHgtc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5pbmdyZWRpZW50LnYzZGhhc2hYIEVc8++3i5509n8w5UcqSlEzxRUKiQcSssQDkOyqNPwlpGZhY3Rpb254HWNvbS5hbnRocm9waWMuY2xhdWRlLnByb3ZpZGVkanBhcmFtZXRlcnOheB9jb20uYW50aHJvcGljLm9yaWdpbi1jb25maWRlbmNlZ3Vua25vd25rZGVzY3JpcHRpb254ZkNsYXVkZSBwcm92aWRlZCB0aGlzIGZpbGUgYXQgdGhlIHJlcXVlc3Qgb2YgYSB1c2VyIGFuZCBtYXkgaGF2ZSBjcmVhdGVkIG9yIG1vZGlmaWVkIHRoZSBmaWxlIGNvbnRlbnRzLm1zb2Z0d2FyZUFnZW50oWRuYW1lZkNsYXVkZXJhbGxBY3Rpb25zSW5jbHVkZWT1AAAAyGp1bWIAAABAanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5oYXNoLmRhdGEAAAAAGGMyc2gIizHbZBIUatuto2q8VXckAAAAgGNib3KlY2FsZ2ZzaGEyNTZjcGFkTQAAAAAAAAAAAAAAAABkaGFzaFgg0j3fZicIFGE28ltPnU/DLs2sHK16cAufoqfjtPMjoxFkbmFtZW5qdW1iZiBtYW5pZmVzdGpleGNsdXNpb25zgaJlc3RhcnQYIWZsZW5ndGgZFooAAAI+anVtYgAAACdqdW1kYzJjbAARABCAAACqADibcQNjMnBhLmNsYWltLnYyAAAAAg9jYm9ypWNhbGdmc2hhMjU2aXNpZ25hdHVyZXhNc2VsZiNqdW1iZj0vYzJwYS91cm46YzJwYTo2OGQzNzllNi0zZGFiLTQ4ODItOTI1MC1kODliYWUwNDdjYTEvYzJwYS5zaWduYXR1cmVqaW5zdGFuY2VJRHgseG1wOmlpZDo5OGZmMzU2Zi02NTE4LTRhYWItOWM0OC05NGE0YTBjMjVkMGFyY3JlYXRlZF9hc3NlcnRpb25zg6JjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggRVzz77eLnnT2fzDlRypKUTPFFQqJBxKyxAOQ7Ko0/CWiY3VybHgqc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5hY3Rpb25zLnYyZGhhc2hYIKGHBGG9D/gVVU6hVsNOwd2+8Gg50/x4p19tYHWQPSVoomN1cmx4KXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaGFzaC5kYXRhZGhhc2hYICsCZAJoxVRYM+ttbXnGjXHfCBtEZwh89BOKXeiS3EpKdGNsYWltX2dlbmVyYXRvcl9pbmZvo2RuYW1lb0FudGhyb3BpYyBGaWxlc2d2ZXJzaW9uZTEuMC4wa3NwZWNWZXJzaW9uZTIuNC4wAAAQOGp1bWIAAAAoanVtZGMyY3MAEQAQgAAAqgA4m3EDYzJwYS5zaWduYXR1cmUAAAAQCGNib3LShFkCEqIBJhghWQIKMIICBjCCAY2gAwIBAgIUQOWgCu7COdC+uIP6BkIFPWdVEwAwCgYIKoZIzj0EAwMwSTEXMBUGA1UEChMOQW50aHJvcGljLCBQQkMxLjAsBgNVBAMTJUFudGhyb3BpYyBDb250ZW50IENyZWRlbnRpYWxzIFJvb3QgQ0EwHhcNMjYwODA3MTg0MzU2WhcNMjgwODA2MTk0MzU2WjBEMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEpMCcGA1UEAxMgQW50aHJvcGljIENsYXVkZSBDb250ZW50IFNpZ25pbmcwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAASYegpry1AYBRTVNL1CpTlbROnY3dey+UrsF9C3phYrATN3ZHf93Mo8RQN0KOUuOn19P4oWNFWe5n2/She9N7eTo1gwVjAOBgNVHQ8BAf8EBAMCB4AwFQYDVR0lBA4wDAYKKwYBBAGD6F4CATAMBgNVHRMBAf8EAjAAMB8GA1UdIwQYMBaAFM5R4gSBTmRbI/jjxM+aPpzB11zCMAoGCCqGSM49BAMDA2cAMGQCMDFzHRSeAXrSy1WOzkbhPZ6Km2wGTmZ/2gK18k8BQGXyqz88Rdrz6CTX9flAnYNVxgIwcF9c3fVhqmJKpi+UhasNUMko69cyX6STPfta3Q8EjyzDjzoyrol46FP6VFHhvUcJoWNwYWRZDZ4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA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" class="cdv-logo" alt="Collegium Da Vinci"></p>
 <div class="cdv-title-text">
-<p><span class="cdv-kicker">Zjazd 2 · Podstawy programowania w R</span></p>
-<section id="przetwarzanie-danych" class="title-slide slide level1 center">
-<h1>Przetwarzanie danych</h1>
+<p><span class="cdv-kicker">Podstawy programowania w R</span></p>
+<section id="przetwarzanie-danych-z-tidyverse" class="title-slide slide level1 center">
+<h1>Przetwarzanie danych z tidyverse</h1>
 <p><span class="cdv-author">Łukasz Wawrowski</span></p>
 <p><span class="cdv-meta">Studia podyplomowe Big Data &amp; Society</span></p>
 </section>
@@ -1231,12 +1234,15 @@ margin-right: 0; }
 <section id="plan-zjazdu" class="slide level2 smaller w-plan">
 <h2>Plan zjazdu</h2>
 <div class="columns">
-<div class="column" style="width:55%;">
-<p><strong>Cel kursu:</strong> mój pierwszy raport z własnych danych.</p>
+<div class="column" style="width:52%;">
 <p><strong>Cel zjazdu:</strong> z surowej tabeli zrobić zestawienie, które odpowiada na pytanie.</p>
-<p>Dzisiejsze dane: <strong>bank</strong>, czyli klienci banku i kampania lokat.</p>
+<p>Dwa zbiory danych:</p>
+<ul>
+<li><strong>bank</strong>: przykłady na slajdach (klienci banku i kampania lokat)</li>
+<li><strong>filmy</strong>: Twoje zadania (prawie 3 tys. filmów z budżetem, przychodem i oceną)</li>
+</ul>
 <p>Po zjeździe: to samo na <strong>Twoich</strong> danych.</p>
-</div><div class="column" style="width:45%;">
+</div><div class="column" style="width:48%;">
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -1246,12 +1252,12 @@ margin-right: 0; }
 </thead>
 <tbody>
 <tr class="odd">
-<td>15 min</td>
-<td>rozgrzewka w Poll Everywhere</td>
+<td>20 min</td>
+<td>quiz ze zjazdu 1 i omówienie</td>
 </tr>
 <tr class="even">
 <td>70 min</td>
-<td>blok A: pięć czasowników dplyr</td>
+<td>blok A: tidyverse i cztery czasowniki</td>
 </tr>
 <tr class="odd">
 <td>15 min</td>
@@ -1259,7 +1265,7 @@ margin-right: 0; }
 </tr>
 <tr class="even">
 <td>70 min</td>
-<td>blok B: grupowanie i złączenia</td>
+<td>blok B: podsumowania w grupach i złączenia</td>
 </tr>
 <tr class="odd">
 <td>10 min</td>
@@ -1267,17 +1273,17 @@ margin-right: 0; }
 </tr>
 <tr class="even">
 <td>60 min</td>
-<td>blok AI: Gemini pisze, Ty sprawdzasz</td>
+<td>blok AI: jak pisać prompty i sprawdzać kod</td>
 </tr>
 <tr class="odd">
-<td>30 min</td>
-<td>podsumowanie i karta wyjścia</td>
+<td>25 min</td>
+<td>podsumowanie</td>
 </tr>
 </tbody>
 </table>
 </div></div>
 <aside class="notes">
-<p>Pokaż cel kursu i przypomnij, że każdy zjazd kończy się krokiem na własnych danych.</p>
+<p>Zanim zaczniemy quiz: wszyscy w nowym projekcie Posit Cloud uruchamiają instalację pakietów (następny slajd). Trwa kilka minut, więc niech leci w tle podczas quizu.</p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;
@@ -1290,34 +1296,299 @@ overflow: hidden!important;
 display:block!important;
 }</style></aside>
 </section>
-<section id="rozgrzewka-przewidź-wynik" class="slide level2">
-<h2>Rozgrzewka: przewidź wynik</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href></a>wiek <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">34</span>, <span class="dv">51</span>, <span class="cn">NA</span>, <span class="dv">52</span>)</span>
-<span id="cb1-2"><a href></a><span class="fu">mean</span>(wiek)</span></code></pre></div><button title="Kopiuj do schowka" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="zanim-zaczniemy" class="slide level2 smaller">
+<h2>Zanim zaczniemy</h2>
 <div class="columns">
-<div class="column" style="width:50%;">
-<p>Głosujemy w <strong>Poll Everywhere</strong>:</p>
-<ul>
-<li>A. <code>45.67</code></li>
-<li>B. <code>NA</code></li>
-<li>C. błąd</li>
-<li>D. <code>137</code></li>
-</ul>
-</div><div class="column" style="width:50%;">
-<div class="reveal-box">
-<button class="w-btn" data-reveal-target="ans-warmup">
-Pokaż odpowiedź
-</button>
-<div id="ans-warmup" class="w-hidden w-feedback ok">
-<p><strong>B. <code>NA</code></strong>. Jeden brak danych „psuje” średnią. Poprawka: <code>mean(wiek, na.rm = TRUE)</code> daje <code>45.67</code>.</p>
+<div class="column" style="width:55%;">
+<ol type="1">
+<li>Posit Cloud: <strong>New Project → New RStudio Project</strong>, nazwa <code>zjazd2</code>.</li>
+<li>W konsoli uruchom (to potrwa kilka minut, niech działa w tle):</li>
+</ol>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href></a><span class="fu">install.packages</span>(<span class="fu">c</span>(<span class="st">&quot;tidyverse&quot;</span>, <span class="st">&quot;readxl&quot;</span>, <span class="st">&quot;writexl&quot;</span>))</span></code></pre></div><button title="Kopiuj do schowka" class="code-copy-button"><i class="bi"></i></button></div>
+<ol start="3" type="1">
+<li>Utwórz folder <code>data</code> i wgraj do niego pliki z materiałów kursu: <code>bank.xlsx</code>, <code>zawody.csv</code>, <code>filmy.csv</code>, <code>gatunki.csv</code>.</li>
+<li>Utwórz skrypt <code>zjazd2.R</code>.</li>
+</ol>
+</div><div class="column" style="width:45%;">
+<div class="callout callout-tip callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Pakiet instalujemy raz, ładujemy co sesję</strong></p>
+</div>
+<div class="callout-content">
+<p><code>install.packages()</code> to jak kupienie książki: robimy raz w projekcie.</p>
+<p><code>library()</code> to zdjęcie jej z półki: robimy na początku każdego skryptu.</p>
+</div>
 </div>
 </div>
 </div></div>
-<!-- Tu można wkleić aktywność Poll Everywhere, np.:
-<iframe src="https://embed.polleverywhere.com/multiple_choice_polls/TWOJ_KOD?controls=none&short_poll=true" width="800" height="500" frameborder="0"></iframe>
--->
+</section>
+<section>
+<section id="quiz-zjazd-1" class="title-slide slide level1 center" data-background-color="#1E252D">
+<h1>Quiz: zjazd 1</h1>
+
+</section>
+<section id="quiz-co-pamiętamy-ze-zjazdu-1" class="slide level2 smaller">
+<h2>Quiz: co pamiętamy ze zjazdu 1?</h2>
+<div class="columns">
+<div class="column" style="width:55%;">
+<p><strong>10 pytań, ok. 10 minut.</strong> Odpowiadasz na telefonie albo w nowej karcie przeglądarki. Ten adres przyda się na każdym zjeździe:</p>
+<div style="font-size:1.6em; font-weight:bold; color:#6B5CE0; margin:0.4em 0;">
+<p>[ADRES-QUIZU]</p>
+</div>
+<ul>
+<li>bez punktów za szybkość i bez rankingu</li>
+<li>odpowiedź możesz zmienić, dopóki nie pokażę wyników</li>
+<li>swój wynik widzisz tylko Ty, ja widzę wyniki zbiorcze</li>
+</ul>
+</div><div class="column" style="width:45%;">
+<p><strong>Jak to działa:</strong></p>
+<ol type="1">
+<li>Pokazuję pytanie, głosujecie.</li>
+<li>Odsłaniam wyniki całej grupy.</li>
+<li>Wyjaśniamy, gdy są wątpliwości.</li>
+</ol>
+<p>Na koniec patrzymy, które pytania sprawiły najwięcej kłopotu.</p>
+</div></div>
 <aside class="notes">
-<p>Najpierw głosowanie, potem przycisk. Pytanie wraca w karcie wyjścia.</p>
+<p>Quiz to aplikacja Shiny z folderu quiz/ (instrukcja w quiz/README.md). Widok prowadzącego: ten sam adres z dopiskiem ?prowadzacy=HASLO. Przycisk „Zmień quiz” → „Zjazd 1: powtórka”. Udostępniam ekran z widokiem prowadzącego, link do quizu wklejam na czat. Przed zajęciami: wpisać adres w miejsce [ADRES-QUIZU] (także na slajdach z głosowaniem i kartą wyjścia) i w każdym quizie kliknąć „Od nowa”, żeby wyczyścić odpowiedzi z testów. Omówienie: zaczynam od pytań, na które dobrze odpowiedziało mniej niż 60% osób (podświetlone w podsumowaniu).</p>
+<style type="text/css">
+span.MJX_Assistive_MathML {
+position:absolute!important;
+clip: rect(1px, 1px, 1px, 1px);
+padding: 1px 0 0 0!important;
+border: 0!important;
+height: 1px!important;
+width: 1px!important;
+overflow: hidden!important;
+display:block!important;
+}</style></aside>
+</section>
+<section id="jeśli-quiz-nie-działa-wersja-zapasowa" class="slide level2 w-interactive">
+<h2>Jeśli quiz nie działa: wersja zapasowa</h2>
+<p><span class="w-tag">Sprawdź się</span> Te same 10 pytań. Głosujemy na czacie, potem klikam odpowiedź i omawiamy.</p>
+<div class="w-quiz" data-widget="quiz"><script type="application/json">
+{"button": "Następne pytanie", "vertical": true, "items": [
+  {"q": "Co zwróci R?", "code": "x <- c(4, 8, NA)\nmean(x)", "options": ["6", "NA", "błąd", "4"], "answer": "NA", "why": "Jeden brak danych sprawia, że średnia jest nieznana. mean(x, na.rm = TRUE) da 6."}, 
+  {"q": "Co zwróci R?", "code": "typeof(c(1, \"2\", 3))", "options": ["double", "character", "integer", "błąd"], "answer": "character", "why": "Wektor ma jeden typ. Jeden tekst zamienia wszystkie elementy na tekst."}, 
+  {"q": "Która nazwa obiektu spowoduje błąd?", "options": ["dane_2025", "daneKlientow", "2025_dane", "wynik.koncowy"], "answer": "2025_dane", "why": "Nazwa obiektu nie może zaczynać się od cyfry."}, 
+  {"q": "Co zwróci R?", "code": "wektor <- c(10, 20, 30, 40)\nwektor[c(1, 3)]", "options": ["10 30", "10 20 30", "20 40", "błąd"], "answer": "10 30", "why": "W nawiasie kwadratowym podajemy numery elementów: pierwszy i trzeci."}, 
+  {"q": "Co zwróci R?", "code": "sum(c(5, 12, 7, 3) > 4)", "options": ["24", "3", "TRUE", "4"], "answer": "3", "why": "TRUE liczy się jako 1, więc suma to liczba elementów większych od 4."}, 
+  {"q": "Ramka df ma kolumny plec, wzrost, wydatki. Co wybiera to polecenie?", "code": "df[2, \"wzrost\"]", "options": ["drugi wiersz, kolumnę wzrost", "drugą kolumnę, wszystkie wiersze", "całą kolumnę wzrost", "błąd"], "answer": "drugi wiersz, kolumnę wzrost", "why": "df[wiersze, kolumny]: najpierw wiersz, po przecinku kolumna."}, 
+  {"q": "Tak wyglądają pierwsze linie pliku dane.csv. Którą funkcją go wczytasz?", "code": "wiek;plec;dochod\n34;k;4500,50\n51;m;3980,00", "options": ["read.csv()", "read.csv2()", "read.delim()", "read.csv(header = FALSE)"], "answer": "read.csv2()", "why": "Średnik i przecinek dziesiętny: typowy CSV z polskiego Excela."}, 
+  {"q": "Co najpewniej spowodowało ten komunikat?", "code": "Error: object 'Wiek' not found", "options": ["brak pakietu", "zła ścieżka do pliku", "literówka lub wielkość liter w nazwie obiektu", "niedomknięty nawias"], "answer": "literówka lub wielkość liter w nazwie obiektu", "why": "R rozróżnia wielkość liter: wiek to nie Wiek."}, 
+{"q": "W konsoli zamiast > widzisz znak +. Co to oznacza?", "code": "> mean(c(2, 4, 6)\n+", "options": ["R czeka na dokończenie polecenia", "wynik jest dodatni", "R dodał liczby", "R się zawiesił i trzeba go zrestartować"], "answer": "R czeka na dokończenie polecenia", "why": "Brakuje nawiasu zamykającego. Dopisz ) albo naciśnij Esc i popraw polecenie w skrypcie."},
+  {"q": "Co oblicza ten kod?", "code": "mean(iris$Petal.Length[iris$Species == \"virginica\"])", "options": ["średnią długość płatka kwiatów z gatunku virginica", "średnią długość płatka wszystkich kwiatów", "liczbę kwiatów z gatunku virginica", "błąd"], "answer": "średnią długość płatka kwiatów z gatunku virginica", "why": "iris$Petal.Length to kolumna, a [iris$Species == \"virginica\"] zostawia tylko wiersze tego gatunku. Wynik: 5.552."}]}
+</script></div>
+</section></section>
+<section>
+<section id="blok-a-tidyverse-i-cztery-czasowniki" class="title-slide slide level1 center" data-background-color="#1E252D">
+<h1>Blok A: tidyverse i cztery czasowniki</h1>
+
+</section>
+<section id="czym-jest-tidyverse" class="slide level2 smaller">
+<h2>Czym jest tidyverse?</h2>
+<div class="columns">
+<div class="column" style="width:55%;">
+<p><strong>Zestaw pakietów</strong>, które mają wspólny styl i dobrze ze sobą współpracują. Jedno polecenie ładuje najważniejsze z nich:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href></a><span class="fu">library</span>(tidyverse)</span></code></pre></div><button title="Kopiuj do schowka" class="code-copy-button"><i class="bi"></i></button></div>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Pakiet</th>
+<th>Do czego</th>
+<th>Zjazd</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>readr</code>, <code>readxl</code></td>
+<td>wczytywanie plików CSV i Excel</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td><code>dplyr</code></td>
+<td>przetwarzanie tabel</td>
+<td><strong>2</strong></td>
+</tr>
+<tr class="odd">
+<td><code>tidyr</code></td>
+<td>zmiana kształtu tabel</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td><code>ggplot2</code></td>
+<td>wykresy</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+</div><div class="column" style="width:45%;">
+<p><strong>Dlaczego tidyverse, a nie R „bazowy”?</strong></p>
+<p>Ten sam wynik, czytelniejszy zapis:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href></a><span class="co"># R bazowy (zjazd 1)</span></span>
+<span id="cb3-2"><a href></a><span class="fu">mean</span>(bank<span class="sc">$</span>saldo[bank<span class="sc">$</span>wiek <span class="sc">&gt;</span> <span class="dv">60</span>])</span>
+<span id="cb3-3"><a href></a></span>
+<span id="cb3-4"><a href></a><span class="co"># tidyverse</span></span>
+<span id="cb3-5"><a href></a>bank <span class="sc">|&gt;</span></span>
+<span id="cb3-6"><a href></a>  <span class="fu">filter</span>(wiek <span class="sc">&gt;</span> <span class="dv">60</span>) <span class="sc">|&gt;</span></span>
+<span id="cb3-7"><a href></a>  <span class="fu">summarise</span>(<span class="at">srednie_saldo =</span> <span class="fu">mean</span>(saldo))</span></code></pre></div><button title="Kopiuj do schowka" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Kod w tidyverse czyta się prawie jak zdanie. Dlatego też asystenci AI najczęściej odpowiadają właśnie w tym stylu.</p>
+</div></div>
+<aside class="notes">
+<p>library(tidyverse) nie ładuje readxl, dlatego ładujemy go osobno. Komunikat o „conflicts” po library(tidyverse) jest normalny: dplyr::filter zasłania stats::filter.</p>
+<style type="text/css">
+span.MJX_Assistive_MathML {
+position:absolute!important;
+clip: rect(1px, 1px, 1px, 1px);
+padding: 1px 0 0 0!important;
+border: 0!important;
+height: 1px!important;
+width: 1px!important;
+overflow: hidden!important;
+display:block!important;
+}</style></aside>
+</section>
+<section id="wczytanie-danych-bank" class="slide level2 smaller">
+<h2>Wczytanie danych bank</h2>
+<div class="columns">
+<div class="column" style="width:48%;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb4-2"><a href></a><span class="fu">library</span>(readxl)</span>
+<span id="cb4-3"><a href></a></span>
+<span id="cb4-4"><a href></a>bank <span class="ot">&lt;-</span> <span class="fu">read_excel</span>(<span class="st">&quot;data/bank.xlsx&quot;</span>,</span>
+<span id="cb4-5"><a href></a>                   <span class="at">guess_max =</span> <span class="dv">50000</span>)</span>
+<span id="cb4-6"><a href></a><span class="fu">glimpse</span>(bank)</span></code></pre></div><button title="Kopiuj do schowka" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li><code>read_excel()</code> czyta pliki <code>.xlsx</code> (pakiet <code>readxl</code>)</li>
+<li><code>read_csv()</code> i <code>read_csv2()</code> to szybsze odpowiedniki <code>read.csv()</code> i <code>read.csv2()</code></li>
+<li>wynik to <strong>tibble</strong>: ramka danych, która ładniej się wyświetla</li>
+</ul>
+<p><code>glimpse()</code> to nowoczesne <code>str()</code>: wszystkie kolumny, ich typy i pierwsze wartości.</p>
+</div><div class="column" style="width:52%;">
+<pre><code>Rows: 45,211
+Columns: 17
+$ wiek        &lt;dbl&gt; 58, 44, 33, 47, 33, 35, …
+$ praca       &lt;dbl&gt; 3, 9, 5, 6, NA, 3, 3, 5, …
+$ stan_cywil  &lt;dbl&gt; 2, 1, 2, 2, 1, 2, 1, 3, …
+$ wykszt      &lt;chr&gt; &quot;wyzsze&quot;, &quot;srednie&quot;, &quot;sr…
+$ kredyt      &lt;chr&gt; &quot;nie&quot;, &quot;nie&quot;, &quot;nie&quot;, &quot;ni…
+$ saldo       &lt;dbl&gt; 2143, 29, 2, 1506, 1, 23…
+$ hipoteka    &lt;chr&gt; &quot;tak&quot;, &quot;tak&quot;, &quot;tak&quot;, &quot;ta…
+$ pozyczka    &lt;chr&gt; &quot;nie&quot;, &quot;nie&quot;, &quot;tak&quot;, &quot;ni…
+$ kontakt     &lt;dbl&gt; NA, NA, NA, NA, NA, NA, …
+…
+$ wynik       &lt;chr&gt; &quot;nie&quot;, &quot;nie&quot;, &quot;nie&quot;, &quot;ni…</code></pre>
+<p><code>wynik</code>: czy klient założył lokatę. Opis kolumn: <code>bank_opis.pdf</code>.</p>
+</div></div>
+<aside class="notes">
+<p>Pułapka: bez guess_max read_excel zgaduje typ kolumny z pierwszych 1000 wierszy. W bank kolumny kontakt i wynik_poprz są tam puste, więc R uznaje je za logiczne i gubi kody 1/2 (kontakt zamienia się w TRUE). guess_max = 50000 każe sprawdzić wszystkie wiersze. Morał: po wczytaniu zawsze glimpse() i patrzymy, czy typy mają sens.</p>
+<style type="text/css">
+span.MJX_Assistive_MathML {
+position:absolute!important;
+clip: rect(1px, 1px, 1px, 1px);
+padding: 1px 0 0 0!important;
+border: 0!important;
+height: 1px!important;
+width: 1px!important;
+overflow: hidden!important;
+display:block!important;
+}</style></aside>
+</section>
+<section id="pytania-do-danych-bank" class="slide level2 smaller w-dense">
+<h2>Pytania do danych bank</h2>
+<p>Zanim napiszemy kod, ustalamy, <strong>czego chcemy się dowiedzieć</strong>. Na te pytania odpowiemy dziś funkcjami z tidyverse:</p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 9%">
+<col style="width: 62%">
+<col style="width: 28%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">#</th>
+<th>Pytanie</th>
+<th>Czego użyjemy</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td>Ilu klientów w wieku 60+ ma kredyt hipoteczny?</td>
+<td><code>filter()</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td>Czy klienci z wyższym wykształceniem mają wyższe saldo?</td>
+<td><code>summarise(.by = )</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td>Kto częściej zakłada lokatę: klienci z hipoteką czy bez niej?</td>
+<td><code>summarise(.by = )</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td>W których zawodach kampania była najskuteczniejsza?</td>
+<td><code>left_join()</code> ze słownikiem zawodów</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Tak samo z Twoimi danymi:</strong> najpierw pytania, potem kod. Pytanie podpowiada czasownik.</p>
+<aside class="notes">
+<p>Wracamy do tych pytań na slajdzie „Bank: odpowiedzi na nasze pytania” pod koniec bloku B.</p>
+<style type="text/css">
+span.MJX_Assistive_MathML {
+position:absolute!important;
+clip: rect(1px, 1px, 1px, 1px);
+padding: 1px 0 0 0!important;
+border: 0!important;
+height: 1px!important;
+width: 1px!important;
+overflow: hidden!important;
+display:block!important;
+}</style></aside>
+</section>
+<section id="potok-a-potem" class="slide level2 smaller">
+<h2>Potok <code>|&gt;</code>: „a potem”</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p>Zamiast zagnieżdżać funkcje jedna w drugiej:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href></a><span class="fu">arrange</span>(<span class="fu">select</span>(<span class="fu">filter</span>(bank, wiek <span class="sc">&gt;</span> <span class="dv">60</span>),</span>
+<span id="cb6-2"><a href></a>               wiek, saldo), <span class="fu">desc</span>(saldo))</span></code></pre></div><button title="Kopiuj do schowka" class="code-copy-button"><i class="bi"></i></button></div>
+<p>piszemy kroki <strong>po kolei</strong>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href></a>bank <span class="sc">|&gt;</span></span>
+<span id="cb7-2"><a href></a>  <span class="fu">filter</span>(wiek <span class="sc">&gt;</span> <span class="dv">60</span>) <span class="sc">|&gt;</span></span>
+<span id="cb7-3"><a href></a>  <span class="fu">select</span>(wiek, saldo) <span class="sc">|&gt;</span></span>
+<span id="cb7-4"><a href></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(saldo))</span></code></pre></div><button title="Kopiuj do schowka" class="code-copy-button"><i class="bi"></i></button></div>
+<p>„Weź bank, <strong>a potem</strong> zostaw klientów 60+, <strong>a potem</strong> zostaw wiek i saldo, <strong>a potem</strong> posortuj malejąco po saldzie.”</p>
+</div><div class="column" style="width:50%;">
+<ul>
+<li>skrót klawiszowy: <strong><code>Ctrl + Shift + M</code></strong></li>
+<li><code>|&gt;</code> przekazuje wynik jako <strong>pierwszy argument</strong> kolejnej funkcji</li>
+<li>w starszym kodzie i u AI zobaczysz <code>%&gt;%</code>: działa tak samo</li>
+</ul>
+<div class="callout callout-warning callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Wynik trzeba zapisać</strong></p>
+</div>
+<div class="callout-content">
+<p>Potok tylko <strong>wyświetla</strong> wynik. Żeby go zachować, przypisz go do obiektu:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href></a>seniorzy <span class="ot">&lt;-</span> bank <span class="sc">|&gt;</span></span>
+<span id="cb8-2"><a href></a>  <span class="fu">filter</span>(wiek <span class="sc">&gt;</span> <span class="dv">60</span>)</span></code></pre></div><button title="Kopiuj do schowka" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</div></div>
+<aside class="notes">
+<p>Ustawienie: Tools → Global Options → Code → „Use native pipe operator”, wtedy Ctrl+Shift+M wstawia |&gt; zamiast %&gt;%.</p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;
@@ -1339,7 +1610,7 @@ display:block!important;
 <tr class="header">
 <th>Czasownik</th>
 <th>Co robi</th>
-<th>Excel</th>
+<th>W Excelu</th>
 </tr>
 </thead>
 <tbody>
@@ -1351,42 +1622,165 @@ display:block!important;
 <tr class="even">
 <td><code>select()</code></td>
 <td>wybiera <strong>kolumny</strong></td>
-<td>ukryj kolumny</td>
+<td>ukrycie kolumn</td>
 </tr>
 <tr class="odd">
 <td><code>mutate()</code></td>
 <td>dodaje <strong>nową kolumnę</strong></td>
-<td>nowa formuła</td>
+<td>nowa kolumna z formułą</td>
 </tr>
 <tr class="even">
-<td><code>summarise()</code></td>
-<td><strong>podsumowuje</strong></td>
-<td>tabela przestawna</td>
-</tr>
-<tr class="odd">
 <td><code>arrange()</code></td>
 <td><strong>sortuje</strong></td>
 <td>sortowanie</td>
 </tr>
+<tr class="odd">
+<td><code>summarise()</code></td>
+<td><strong>podsumowuje</strong></td>
+<td>tabela przestawna</td>
+</tr>
 </tbody>
 </table>
 </div><div class="column" style="width:45%;">
-<p>Potok <code>|&gt;</code> czytamy jako <strong>„a potem”</strong>:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href></a>bank <span class="sc">|&gt;</span></span>
-<span id="cb2-2"><a href></a>  <span class="fu">filter</span>(hipoteka <span class="sc">==</span> <span class="st">&quot;tak&quot;</span>) <span class="sc">|&gt;</span></span>
-<span id="cb2-3"><a href></a>  <span class="fu">select</span>(wiek, saldo) <span class="sc">|&gt;</span></span>
-<span id="cb2-4"><a href></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(saldo))</span></code></pre></div><button title="Kopiuj do schowka" class="code-copy-button"><i class="bi"></i></button></div>
-<p>„Weź bank, <strong>a potem</strong> zostaw klientów z hipoteką, <strong>a potem</strong> zostaw wiek i saldo, <strong>a potem</strong> posortuj malejąco po saldzie.”</p>
+<p>Wszystkie działają tak samo:</p>
+<ol type="1">
+<li>pierwszy argument to <strong>tabela</strong> (podaje ją potok)</li>
+<li>kolumny piszemy <strong>bez cudzysłowu</strong> i bez <code>bank$</code></li>
+<li>wynikiem jest <strong>nowa tabela</strong>, oryginał się nie zmienia</li>
+</ol>
+<p>W bloku A cztery pierwsze, <code>summarise()</code> w bloku B.</p>
 </div></div>
 </section>
-<section id="budowniczy-potoku" class="slide level2 w-interactive">
-<h2>Budowniczy potoku</h2>
-<p><span class="w-tag">Przykład interaktywny</span> Włączaj kolejne kroki i obserwuj, jak zmienia się tabela.</p>
-<div id="pipeline" class="w-pipeline">
+<section id="filter-wybór-wierszy" class="slide level2 smaller">
+<h2><code>filter()</code>: wybór wierszy</h2>
+<div class="columns">
+<div class="column" style="width:52%;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href></a><span class="co"># pytanie 1: klienci 60+ z hipoteką (przecinek = i)</span></span>
+<span id="cb9-2"><a href></a>bank <span class="sc">|&gt;</span> <span class="fu">filter</span>(wiek <span class="sc">&gt;</span> <span class="dv">60</span>, hipoteka <span class="sc">==</span> <span class="st">&quot;tak&quot;</span>)</span>
+<span id="cb9-3"><a href></a><span class="co">#&gt; # A tibble: 82 × 17</span></span>
+<span id="cb9-4"><a href></a></span>
+<span id="cb9-5"><a href></a><span class="co"># jedna z listy wartości</span></span>
+<span id="cb9-6"><a href></a>bank <span class="sc">|&gt;</span> <span class="fu">filter</span>(wykszt <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">&quot;srednie&quot;</span>, <span class="st">&quot;wyzsze&quot;</span>))</span>
+<span id="cb9-7"><a href></a><span class="co">#&gt; # A tibble: 36,503 × 17</span></span>
+<span id="cb9-8"><a href></a></span>
+<span id="cb9-9"><a href></a><span class="co"># braki danych</span></span>
+<span id="cb9-10"><a href></a>bank <span class="sc">|&gt;</span> <span class="fu">filter</span>(<span class="fu">is.na</span>(wykszt))</span>
+<span id="cb9-11"><a href></a><span class="co">#&gt; # A tibble: 1,857 × 17</span></span></code></pre></div><button title="Kopiuj do schowka" class="code-copy-button"><i class="bi"></i></button></div>
+</div><div class="column" style="width:48%;">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Zapis</th>
+<th>Znaczenie</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>==</code>, <code>!=</code></td>
+<td>równe, różne</td>
+</tr>
+<tr class="even">
+<td><code>&gt;</code>, <code>&gt;=</code>, <code>&lt;</code>, <code>&lt;=</code></td>
+<td>porównania</td>
+</tr>
+<tr class="odd">
+<td><code>,</code> albo <code>&amp;</code></td>
+<td>i (oba warunki)</td>
+</tr>
+<tr class="even">
+<td><code>|</code></td>
+<td>lub (choć jeden)</td>
+</tr>
+<tr class="odd">
+<td><code>%in% c(...)</code></td>
+<td>jedna z wartości</td>
+</tr>
+<tr class="even">
+<td><code>is.na(x)</code>, <code>!is.na(x)</code></td>
+<td>brak / nie brak</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-warning callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Dwa najczęstsze błędy</strong></p>
+</div>
+<div class="callout-content">
+<p><code>filter(wiek = 60)</code> → potrzeba <code>==</code><br> <code>filter(wykszt == NA)</code> → potrzeba <code>is.na(wykszt)</code></p>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="pytania-do-zbioru-filmy" class="slide level2 smaller w-dense">
+<h2>Pytania do zbioru filmy</h2>
+<p><code>data/filmy.csv</code>: 2 961 filmów: tytuł, gatunek (po angielsku), reżyser, rok, czas (min), budżet i przychód (USD), liczba głosów i ocena IMDb (1–10). W zadaniach odpowiesz na pytania:</p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 76%">
+<col style="width: 23%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Pytanie</th>
+<th style="text-align: center;">Zadanie</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ile jest komedii? Ile filmów nakręconych po 2000 roku ma ocenę co najmniej 8?</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr class="even">
+<td>Które filmy przyniosły największy zysk, a które największą stratę?</td>
+<td style="text-align: center;">2</td>
+</tr>
+<tr class="odd">
+<td>Który gatunek jest najwyżej oceniany? Czy starsze filmy mają wyższe oceny?</td>
+<td style="text-align: center;">3</td>
+</tr>
+<tr class="even">
+<td>Których gatunków brakuje w polskim słowniku gatunków?</td>
+<td style="text-align: center;">4</td>
+</tr>
+<tr class="odd">
+<td>Który reżyser ma najwyższe oceny? Czy duży budżet oznacza lepsze oceny?</td>
+<td style="text-align: center;">zadanie z AI</td>
+</tr>
+</tbody>
+</table>
+<p>Zanim zaczniesz, zgadnij odpowiedzi, a potem sprawdź intuicję.</p>
+</section>
+<section id="zadanie-1-wczytaj-filmy-i-filtruj" class="slide level2 smaller">
+<h2>Zadanie 1: wczytaj filmy i filtruj</h2>
+<p><span class="w-tag">Zadanie · filmy</span></p>
+<div class="w-timer" data-widget="timer" data-minutes="10">
 
 </div>
+<ol type="1">
+<li>Wczytaj plik do obiektu <code>filmy</code> funkcją <code>read_csv()</code> i obejrzyj go <code>glimpse()</code>. Ile jest filmów? Które kolumny są tekstowe?</li>
+<li>Ile jest komedii (<code>&quot;Comedy&quot;</code>)?</li>
+<li>Ile filmów nakręconych po 2000 roku ma ocenę co najmniej 8?</li>
+<li>Ile dramatów (<code>&quot;Drama&quot;</code>) i kryminałów (<code>&quot;Crime&quot;</code>) trwa dłużej niż 150 minut?</li>
+<li>Wypisz filmy, które wyreżyserował <code>&quot;Christopher Nolan&quot;</code>. Który ma najwyższą ocenę?</li>
+</ol>
+<button class="w-btn w-ghost w-small" data-reveal-target="ans-z1">
+Pokaż rozwiązanie
+</button>
+<div id="ans-z1" class="w-hidden">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href></a>filmy <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">&quot;data/filmy.csv&quot;</span>)</span>
+<span id="cb10-2"><a href></a><span class="fu">glimpse</span>(filmy)                       <span class="co"># 2 961 filmów; tekstowe: tytul, gatunek, rezyser</span></span>
+<span id="cb10-3"><a href></a>filmy <span class="sc">|&gt;</span> <span class="fu">filter</span>(gatunek <span class="sc">==</span> <span class="st">&quot;Comedy&quot;</span>)                                   <span class="co"># 848</span></span>
+<span id="cb10-4"><a href></a>filmy <span class="sc">|&gt;</span> <span class="fu">filter</span>(rok <span class="sc">&gt;</span> <span class="dv">2000</span>, ocena <span class="sc">&gt;=</span> <span class="dv">8</span>)                                <span class="co"># 68</span></span>
+<span id="cb10-5"><a href></a>filmy <span class="sc">|&gt;</span> <span class="fu">filter</span>(gatunek <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">&quot;Drama&quot;</span>, <span class="st">&quot;Crime&quot;</span>), czas_trwania <span class="sc">&gt;</span> <span class="dv">150</span>)  <span class="co"># 50</span></span>
+<span id="cb10-6"><a href></a>filmy <span class="sc">|&gt;</span> <span class="fu">filter</span>(rezyser <span class="sc">==</span> <span class="st">&quot;Christopher Nolan&quot;</span>)      <span class="co"># 8 filmów, najwyżej: The Dark Knight (9)</span></span></code></pre></div><button title="Kopiuj do schowka" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <aside class="notes">
-<p>Zacznij od samego filter, potem dokładaj kroki. Zapytaj: dlaczego po summarise znikają wiek i hipoteka?</p>
+<p>Liczbę wierszy widać w pierwszej linii wyniku: # A tibble: 848 × 9. Kto skończy wcześniej: nrow() albo count().</p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;
@@ -1399,12 +1793,345 @@ overflow: hidden!important;
 display:block!important;
 }</style></aside>
 </section>
-<section id="sprawdź-się-który-czasownik" class="slide level2 w-interactive">
-<h2>Sprawdź się: który czasownik?</h2>
+<section id="select-wybór-kolumn" class="slide level2 smaller">
+<h2><code>select()</code>: wybór kolumn</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href></a>bank <span class="sc">|&gt;</span> <span class="fu">select</span>(wiek, wykszt, saldo)</span>
+<span id="cb11-2"><a href></a><span class="co">#&gt; # A tibble: 45,211 × 3</span></span>
+<span id="cb11-3"><a href></a><span class="co">#&gt;    wiek wykszt  saldo</span></span>
+<span id="cb11-4"><a href></a><span class="co">#&gt;   &lt;dbl&gt; &lt;chr&gt;   &lt;dbl&gt;</span></span>
+<span id="cb11-5"><a href></a><span class="co">#&gt; 1    58 wyzsze   2143</span></span>
+<span id="cb11-6"><a href></a><span class="co">#&gt; 2    44 srednie    29</span></span>
+<span id="cb11-7"><a href></a><span class="co">#&gt; 3    33 srednie     2</span></span>
+<span id="cb11-8"><a href></a><span class="co">#&gt; # ℹ 45,208 more rows</span></span></code></pre></div><button title="Kopiuj do schowka" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Zmiana nazwy przy okazji: <code>select(wiek, wyksztalcenie = wykszt)</code></p>
+</div><div class="column" style="width:50%;">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Zapis</th>
+<th>Wybiera</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>select(wiek, saldo)</code></td>
+<td>wymienione kolumny</td>
+</tr>
+<tr class="even">
+<td><code>select(wiek:saldo)</code></td>
+<td>od <code>wiek</code> do <code>saldo</code></td>
+</tr>
+<tr class="odd">
+<td><code>select(-kontakt)</code></td>
+<td>wszystkie oprócz <code>kontakt</code></td>
+</tr>
+<tr class="even">
+<td><code>select(starts_with(&quot;licz&quot;))</code></td>
+<td>nazwy zaczynające się od „licz”</td>
+</tr>
+</tbody>
+</table>
+<p><code>rename(nowa = stara)</code> zmienia nazwę i zostawia wszystkie kolumny.</p>
+</div></div>
+</section>
+<section id="mutate-nowe-kolumny" class="slide level2 smaller">
+<h2><code>mutate()</code>: nowe kolumny</h2>
+<div class="columns">
+<div class="column" style="width:55%;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href></a>bank <span class="sc">|&gt;</span></span>
+<span id="cb12-2"><a href></a>  <span class="fu">mutate</span>(</span>
+<span id="cb12-3"><a href></a>    <span class="at">saldo_tys =</span> saldo <span class="sc">/</span> <span class="dv">1000</span>,</span>
+<span id="cb12-4"><a href></a>    <span class="at">grupa_wieku =</span> <span class="fu">case_when</span>(</span>
+<span id="cb12-5"><a href></a>      wiek <span class="sc">&lt;</span> <span class="dv">30</span> <span class="sc">~</span> <span class="st">&quot;do 30&quot;</span>,</span>
+<span id="cb12-6"><a href></a>      wiek <span class="sc">&lt;</span> <span class="dv">50</span> <span class="sc">~</span> <span class="st">&quot;30-49&quot;</span>,</span>
+<span id="cb12-7"><a href></a>      <span class="at">.default  =</span> <span class="st">&quot;50+&quot;</span></span>
+<span id="cb12-8"><a href></a>    )</span>
+<span id="cb12-9"><a href></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb12-10"><a href></a>  <span class="fu">select</span>(wiek, saldo, saldo_tys, grupa_wieku)</span>
+<span id="cb12-11"><a href></a><span class="co">#&gt;    wiek saldo saldo_tys grupa_wieku</span></span>
+<span id="cb12-12"><a href></a><span class="co">#&gt; 1    58  2143     2.14  50+</span></span>
+<span id="cb12-13"><a href></a><span class="co">#&gt; 2    44    29     0.029 30-49</span></span>
+<span id="cb12-14"><a href></a><span class="co">#&gt; 3    33     2     0.002 30-49</span></span>
+<span id="cb12-15"><a href></a><span class="co">#&gt; 4    47  1506     1.51  30-49</span></span></code></pre></div><button title="Kopiuj do schowka" class="code-copy-button"><i class="bi"></i></button></div>
+</div><div class="column" style="width:45%;">
+<ul>
+<li>nazwa <strong>nowa</strong> → tworzy kolumnę, nazwa <strong>istniejąca</strong> → nadpisuje ją <strong>Przydatne funkcje:</strong></li>
+</ul>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Funkcja</th>
+<th>Do czego</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>round(x, 1)</code></td>
+<td>zaokrąglenie</td>
+</tr>
+<tr class="even">
+<td><code>if_else(warunek, tak, nie)</code></td>
+<td>dwie kategorie</td>
+</tr>
+<tr class="odd">
+<td><code>case_when(... ~ ...)</code></td>
+<td>wiele kategorii, sprawdzane po kolei</td>
+</tr>
+</tbody>
+</table>
+</div></div>
+<aside class="notes">
+<p>case_when sprawdza warunki od góry: 44 lata nie łapie się na &lt; 30, łapie się na &lt; 50. Dlatego nie trzeba pisać wiek &gt;= 30 &amp; wiek &lt; 50.</p>
+<style type="text/css">
+span.MJX_Assistive_MathML {
+position:absolute!important;
+clip: rect(1px, 1px, 1px, 1px);
+padding: 1px 0 0 0!important;
+border: 0!important;
+height: 1px!important;
+width: 1px!important;
+overflow: hidden!important;
+display:block!important;
+}</style></aside>
+</section>
+<section id="arrange-sortowanie" class="slide level2 smaller">
+<h2><code>arrange()</code>: sortowanie</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href></a>bank <span class="sc">|&gt;</span></span>
+<span id="cb13-2"><a href></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(saldo)) <span class="sc">|&gt;</span></span>
+<span id="cb13-3"><a href></a>  <span class="fu">select</span>(wiek, wykszt, saldo)</span>
+<span id="cb13-4"><a href></a><span class="co">#&gt;    wiek wykszt   saldo</span></span>
+<span id="cb13-5"><a href></a><span class="co">#&gt; 1    51 wyzsze  102127</span></span>
+<span id="cb13-6"><a href></a><span class="co">#&gt; 2    59 wyzsze   98417</span></span>
+<span id="cb13-7"><a href></a><span class="co">#&gt; 3    84 srednie  81204</span></span>
+<span id="cb13-8"><a href></a><span class="co">#&gt; # ℹ 45,208 more rows</span></span></code></pre></div><button title="Kopiuj do schowka" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>domyślnie rosnąco, <code>desc()</code> → malejąco</li>
+<li>kilka kolumn: <code>arrange(wykszt, desc(saldo))</code></li>
+</ul>
+</div><div class="column" style="width:50%;">
+<p><strong>Pierwsze / największe wiersze:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href></a>bank <span class="sc">|&gt;</span> <span class="fu">slice_max</span>(saldo, <span class="at">n =</span> <span class="dv">3</span>)</span>
+<span id="cb14-2"><a href></a>bank <span class="sc">|&gt;</span> <span class="fu">slice_min</span>(wiek, <span class="at">n =</span> <span class="dv">5</span>)</span>
+<span id="cb14-3"><a href></a>bank <span class="sc">|&gt;</span> <span class="fu">slice_head</span>(<span class="at">n =</span> <span class="dv">10</span>)</span></code></pre></div><button title="Kopiuj do schowka" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-tip callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Remisy</strong></p>
+</div>
+<div class="callout-content">
+<p><code>slice_max(saldo, n = 3)</code> na danych bank zwraca <strong>4</strong> wiersze, bo dwóch klientów ma identyczne saldo. Bez remisów: <code>with_ties = FALSE</code>.</p>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="budowniczy-potoku" class="slide level2 w-interactive">
+<h2>Budowniczy potoku</h2>
+<p><span class="w-tag">Przykład interaktywny</span> Włączaj kolejne kroki i obserwuj, jak zmienia się tabela (12 klientów z <code>bank</code>).</p>
+<div id="pipeline" class="w-pipeline">
+
+</div>
+<aside class="notes">
+<p>Zacznij od samego filter, potem dokładaj kroki. Zapytaj: dlaczego po summarise znikają wiek i hipoteka? To zapowiedź bloku B.</p>
+<style type="text/css">
+span.MJX_Assistive_MathML {
+position:absolute!important;
+clip: rect(1px, 1px, 1px, 1px);
+padding: 1px 0 0 0!important;
+border: 0!important;
+height: 1px!important;
+width: 1px!important;
+overflow: hidden!important;
+display:block!important;
+}</style></aside>
+</section>
+<section id="głosowanie-który-czasownik" class="slide level2 smaller">
+<h2>Głosowanie: który czasownik?</h2>
+<div class="columns">
+<div class="column" style="width:55%;">
+<p>Wracamy do aplikacji z quizem, <strong>ten sam adres</strong> co na początku zajęć:</p>
+<div style="font-size:1.6em; font-weight:bold; color:#6B5CE0; margin:0.4em 0;">
+<p>[ADRES-QUIZU]</p>
+</div>
+<p>10 krótkich sytuacji z danymi <code>bank</code>. Do każdej wybierz czasownik: <code>filter()</code>, <code>select()</code>, <code>mutate()</code>, <code>summarise()</code> albo <code>arrange()</code>.</p>
+</div><div class="column" style="width:45%;">
+<p>Przykład:</p>
+<blockquote>
+<p><em>Chcę zobaczyć tylko klientów z hipoteką.</em></p>
+</blockquote>
+<p>Po każdym pytaniu patrzymy na wyniki grupy. Gdy zdania są podzielone, wyjaśniam różnicę na przykładzie.</p>
+</div></div>
+<aside class="notes">
+<p>W widoku prowadzącego: „Zmień quiz” → „Zjazd 2: który czasownik?” → „Zacznij”. Jeśli aplikacja nie działa, następny slajd to ten sam quiz w prezentacji.</p>
+<style type="text/css">
+span.MJX_Assistive_MathML {
+position:absolute!important;
+clip: rect(1px, 1px, 1px, 1px);
+padding: 1px 0 0 0!important;
+border: 0!important;
+height: 1px!important;
+width: 1px!important;
+overflow: hidden!important;
+display:block!important;
+}</style></aside>
+</section>
+<section id="wersja-zapasowa-który-czasownik" class="slide level2 w-interactive">
+<h2>Wersja zapasowa: który czasownik?</h2>
 <p><span class="w-tag">Sprawdź się</span> Wylosuj zadanie i wybierz funkcję, która je wykona.</p>
 <div id="verbquiz" class="w-quiz">
 
 </div>
+</section>
+<section id="zadanie-2-nowe-kolumny-i-sortowanie" class="slide level2 smaller">
+<h2>Zadanie 2: nowe kolumny i sortowanie</h2>
+<p><span class="w-tag">Zadanie · filmy</span></p>
+<div class="w-timer" data-widget="timer" data-minutes="15">
+
+</div>
+<p>Zbuduj <strong>jeden potok</strong> i zapisz wynik do obiektu <code>filmy2</code>:</p>
+<ol type="1">
+<li>Zostaw kolumny <code>tytul</code>, <code>gatunek</code>, <code>rok</code>, <code>budzet</code>, <code>przychod</code>, <code>ocena</code>.</li>
+<li>Dodaj kolumnę <code>zysk_mln</code>: (przychód − budżet) w milionach USD.</li>
+<li>Dodaj kolumnę <code>dekada</code>, np. 1997 → 1990. Podpowiedź: <code>rok %/% 10 * 10</code> (<code>%/%</code> to dzielenie bez reszty).</li>
+<li>Dodaj kolumnę <code>ocena_slowna</code>: „świetny” dla oceny od 8, „dobry” od 6, „słaby” dla pozostałych.</li>
+</ol>
+<p>Potem na <code>filmy2</code>: (a) 5 filmów z największym zyskiem, (b) 3 filmy z największą stratą, (c) ile jest filmów „świetnych”? (<code>count(ocena_slowna)</code>)</p>
+<button class="w-btn w-ghost w-small" data-reveal-target="ans-z2">
+Pokaż rozwiązanie
+</button>
+<div id="ans-z2" class="w-hidden">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href></a>filmy2 <span class="ot">&lt;-</span> filmy <span class="sc">|&gt;</span></span>
+<span id="cb15-2"><a href></a>  <span class="fu">select</span>(tytul, gatunek, rok, budzet, przychod, ocena) <span class="sc">|&gt;</span></span>
+<span id="cb15-3"><a href></a>  <span class="fu">mutate</span>(<span class="at">zysk_mln =</span> (przychod <span class="sc">-</span> budzet) <span class="sc">/</span> <span class="fl">1e6</span>,          <span class="co"># 1e6 = 1 000 000</span></span>
+<span id="cb15-4"><a href></a>         <span class="at">dekada =</span> rok <span class="sc">%/%</span> <span class="dv">10</span> <span class="sc">*</span> <span class="dv">10</span>,</span>
+<span id="cb15-5"><a href></a>         <span class="at">ocena_slowna =</span> <span class="fu">case_when</span>(ocena <span class="sc">&gt;=</span> <span class="dv">8</span> <span class="sc">~</span> <span class="st">&quot;świetny&quot;</span>, ocena <span class="sc">&gt;=</span> <span class="dv">6</span> <span class="sc">~</span> <span class="st">&quot;dobry&quot;</span>, <span class="at">.default =</span> <span class="st">&quot;słaby&quot;</span>))</span>
+<span id="cb15-6"><a href></a>filmy2 <span class="sc">|&gt;</span> <span class="fu">slice_max</span>(zysk_mln, <span class="at">n =</span> <span class="dv">5</span>)   <span class="co"># Avatar, Jurassic World, Titanic, Star Wars IV, E.T.</span></span>
+<span id="cb15-7"><a href></a>filmy2 <span class="sc">|&gt;</span> <span class="fu">slice_min</span>(zysk_mln, <span class="at">n =</span> <span class="dv">3</span>)   <span class="co"># John Carter (−191 mln), The Polar Express, Battleship</span></span>
+<span id="cb15-8"><a href></a>filmy2 <span class="sc">|&gt;</span> <span class="fu">count</span>(ocena_slowna)          <span class="co"># dobry 1910, słaby 904, świetny 147</span></span></code></pre></div><button title="Kopiuj do schowka" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="podsumowanie-bloku-a" class="slide level2 smaller">
+<h2>Podsumowanie bloku A</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href></a>wynik <span class="ot">&lt;-</span> dane <span class="sc">|&gt;</span></span>
+<span id="cb16-2"><a href></a>  <span class="fu">filter</span>(warunek) <span class="sc">|&gt;</span>             <span class="co"># wiersze</span></span>
+<span id="cb16-3"><a href></a>  <span class="fu">select</span>(kolumna1, kolumna2) <span class="sc">|&gt;</span>  <span class="co"># kolumny</span></span>
+<span id="cb16-4"><a href></a>  <span class="fu">mutate</span>(<span class="at">nowa =</span> wzór) <span class="sc">|&gt;</span>         <span class="co"># nowe kolumny</span></span>
+<span id="cb16-5"><a href></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(nowa))            <span class="co"># kolejność</span></span></code></pre></div><button title="Kopiuj do schowka" class="code-copy-button"><i class="bi"></i></button></div>
+</div><div class="column" style="width:50%;">
+<ul>
+<li>jeden czasownik = jeden krok</li>
+<li>uruchamiaj potok <strong>kawałkami</strong> (zaznacz fragment i <code>Ctrl + Enter</code>), żeby zobaczyć, co robi każdy krok</li>
+<li>po każdym <code>filter()</code> sprawdź, czy liczba wierszy ma sens</li>
+</ul>
+</div></div>
+<p><strong>Przerwa: 15 minut</strong></p>
+<div class="w-timer" data-widget="timer" data-minutes="15">
+
+</div>
+</section></section>
+<section>
+<section id="blok-b-podsumowania-w-grupach-i-złączenia" class="title-slide slide level1 center" data-background-color="#1E252D">
+<h1>Blok B: podsumowania w grupach i złączenia</h1>
+
+</section>
+<section id="summarise-podsumowanie-tabeli" class="slide level2 smaller">
+<h2><code>summarise()</code>: podsumowanie tabeli</h2>
+<div class="columns">
+<div class="column" style="width:55%;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href></a>bank <span class="sc">|&gt;</span></span>
+<span id="cb17-2"><a href></a>  <span class="fu">summarise</span>(</span>
+<span id="cb17-3"><a href></a>    <span class="at">liczba        =</span> <span class="fu">n</span>(),</span>
+<span id="cb17-4"><a href></a>    <span class="at">srednie_saldo =</span> <span class="fu">mean</span>(saldo),</span>
+<span id="cb17-5"><a href></a>    <span class="at">mediana_wieku =</span> <span class="fu">median</span>(wiek)</span>
+<span id="cb17-6"><a href></a>  )</span>
+<span id="cb17-7"><a href></a><span class="co">#&gt;   liczba srednie_saldo mediana_wieku</span></span>
+<span id="cb17-8"><a href></a><span class="co">#&gt;    &lt;int&gt;         &lt;dbl&gt;         &lt;dbl&gt;</span></span>
+<span id="cb17-9"><a href></a><span class="co">#&gt; 1  45211         1362.            39</span></span></code></pre></div><button title="Kopiuj do schowka" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Cała tabela zamienia się w <strong>jeden wiersz</strong>. Zostają tylko kolumny, które utworzyliśmy.</p>
+</div><div class="column" style="width:45%;">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Funkcja</th>
+<th>Wynik</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>n()</code></td>
+<td>liczba wierszy</td>
+</tr>
+<tr class="even">
+<td><code>mean()</code>, <code>median()</code></td>
+<td>średnia, mediana</td>
+</tr>
+<tr class="odd">
+<td><code>sum()</code>, <code>min()</code>, <code>max()</code></td>
+<td>suma, min, max</td>
+</tr>
+<tr class="even">
+<td><code>n_distinct()</code></td>
+<td>liczba różnych wartości</td>
+</tr>
+<tr class="odd">
+<td><code>mean(wynik == &quot;tak&quot;)</code></td>
+<td><strong>odsetek</strong> spełniających warunek</td>
+</tr>
+</tbody>
+</table>
+<p>Braki danych: jak na zjeździe 1, <code>mean(x, na.rm = TRUE)</code>.</p>
+</div></div>
+</section>
+<section id="podsumowanie-w-grupach-.by" class="slide level2 smaller">
+<h2>Podsumowanie w grupach: <code>.by</code></h2>
+<div class="columns">
+<div class="column" style="width:55%;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href></a>bank <span class="sc">|&gt;</span></span>
+<span id="cb18-2"><a href></a>  <span class="fu">summarise</span>(</span>
+<span id="cb18-3"><a href></a>    <span class="at">liczba        =</span> <span class="fu">n</span>(),</span>
+<span id="cb18-4"><a href></a>    <span class="at">srednie_saldo =</span> <span class="fu">round</span>(<span class="fu">mean</span>(saldo)),</span>
+<span id="cb18-5"><a href></a>    <span class="at">.by =</span> wykszt</span>
+<span id="cb18-6"><a href></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb18-7"><a href></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(srednie_saldo))</span>
+<span id="cb18-8"><a href></a><span class="co">#&gt;   wykszt     liczba srednie_saldo</span></span>
+<span id="cb18-9"><a href></a><span class="co">#&gt; 1 wyzsze      13301          1758</span></span>
+<span id="cb18-10"><a href></a><span class="co">#&gt; 2 &lt;NA&gt;         1857          1527</span></span>
+<span id="cb18-11"><a href></a><span class="co">#&gt; 3 podstawowe   6851          1251</span></span>
+<span id="cb18-12"><a href></a><span class="co">#&gt; 4 srednie     23202          1155</span></span></code></pre></div><button title="Kopiuj do schowka" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Jeden wiersz <strong>na każdą grupę</strong>. To jest tabela przestawna z Excela.</p>
+<p><strong>Pytanie 2:</strong> tak, klienci z wyższym wykształceniem mają średnio najwyższe saldo.</p>
+</div><div class="column" style="width:45%;">
+<p>Kilka zmiennych grupujących:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href></a><span class="fu">summarise</span>(..., <span class="at">.by =</span> <span class="fu">c</span>(wykszt, hipoteka))</span></code></pre></div><button title="Kopiuj do schowka" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Same liczebności, krócej:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href></a>bank <span class="sc">|&gt;</span> <span class="fu">count</span>(wykszt, <span class="at">sort =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Kopiuj do schowka" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-note callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Ten sam wynik, starszy zapis</strong></p>
+</div>
+<div class="callout-content">
+<p>W książkach i u AI zobaczysz:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href></a>bank <span class="sc">|&gt;</span></span>
+<span id="cb21-2"><a href></a>  <span class="fu">group_by</span>(wykszt) <span class="sc">|&gt;</span></span>
+<span id="cb21-3"><a href></a>  <span class="fu">summarise</span>(<span class="at">liczba =</span> <span class="fu">n</span>())</span></code></pre></div><button title="Kopiuj do schowka" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Działa tak samo. <code>.by</code> jest nowsze i nie zostawia „ukrytego” grupowania.</p>
+</div>
+</div>
+</div>
+</div></div>
 </section>
 <section id="ułóż-potok" class="slide level2 w-interactive">
 <h2>Ułóż potok</h2>
@@ -1426,21 +2153,34 @@ overflow: hidden!important;
 display:block!important;
 }</style></aside>
 </section>
-<section id="znajdź-błąd" class="slide level2 w-interactive">
-<h2>Znajdź błąd</h2>
-<p><span class="w-tag">Sprawdź się</span> Kliknij linię, w której jest błąd. Każde losowanie to inny typowy problem.</p>
-<div id="bughunt" class="w-bug">
+<section id="zadanie-3-filmy-w-grupach" class="slide level2 smaller">
+<h2>Zadanie 3: filmy w grupach</h2>
+<p><span class="w-tag">Zadanie · filmy</span></p>
+<div class="w-timer" data-widget="timer" data-minutes="15">
 
 </div>
-</section>
-<section id="złączenia-na-kolorach" class="slide level2 w-interactive">
-<h2>Złączenia na kolorach</h2>
-<p><span class="w-tag">Przykład interaktywny</span> Wybierz rodzaj złączenia i zobacz, które wiersze zostają.</p>
-<div id="joins" class="w-join">
-
+<ol type="1">
+<li>Dla każdego gatunku policz: liczbę filmów, średnią ocenę (zaokrągloną do 2 miejsc) i medianę budżetu w mln USD.</li>
+<li>Zostaw tylko gatunki, które mają co najmniej 30 filmów, i posortuj je od najwyżej ocenianego. Który gatunek wygrywa, a który jest ostatni?</li>
+<li>Na <code>filmy2</code> z zadania 2: ile filmów i jaka średnia ocena w każdej dekadzie? Czy stare filmy mają wyższe oceny? Dlaczego tak może być?</li>
+<li>Dla chętnych: którzy reżyserzy mają w zbiorze najwięcej filmów? (<code>count()</code>)</li>
+</ol>
+<button class="w-btn w-ghost w-small" data-reveal-target="ans-z3">
+Pokaż rozwiązanie
+</button>
+<div id="ans-z3" class="w-hidden">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href></a>filmy <span class="sc">|&gt;</span></span>
+<span id="cb22-2"><a href></a>  <span class="fu">summarise</span>(<span class="at">liczba =</span> <span class="fu">n</span>(), <span class="at">srednia_ocena =</span> <span class="fu">round</span>(<span class="fu">mean</span>(ocena), <span class="dv">2</span>),</span>
+<span id="cb22-3"><a href></a>            <span class="at">mediana_budzetu_mln =</span> <span class="fu">median</span>(budzet) <span class="sc">/</span> <span class="fl">1e6</span>, <span class="at">.by =</span> gatunek) <span class="sc">|&gt;</span></span>
+<span id="cb22-4"><a href></a>  <span class="fu">filter</span>(liczba <span class="sc">&gt;=</span> <span class="dv">30</span>) <span class="sc">|&gt;</span></span>
+<span id="cb22-5"><a href></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(srednia_ocena))          <span class="co"># Biography 7.11 ... Horror 5.83</span></span>
+<span id="cb22-6"><a href></a>filmy2 <span class="sc">|&gt;</span> <span class="fu">summarise</span>(<span class="at">liczba =</span> <span class="fu">n</span>(), <span class="at">srednia_ocena =</span> <span class="fu">round</span>(<span class="fu">mean</span>(ocena), <span class="dv">2</span>), <span class="at">.by =</span> dekada) <span class="sc">|&gt;</span></span>
+<span id="cb22-7"><a href></a>  <span class="fu">arrange</span>(dekada)                       <span class="co"># lata 30.: 8.02 (6 filmów), lata 2000.: 6.25 (1326 filmów)</span></span>
+<span id="cb22-8"><a href></a>filmy <span class="sc">|&gt;</span> <span class="fu">count</span>(rezyser, <span class="at">sort =</span> <span class="cn">TRUE</span>)    <span class="co"># Spielberg 23, Eastwood 19, Scorsese i Burton po 16</span></span></code></pre></div><button title="Kopiuj do schowka" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Stare filmy w zbiorze to głównie klasyki, które „przetrwały” (efekt przeżycia), a z nowych są wszystkie, także słabe.</p>
 </div>
 <aside class="notes">
-<p>Najczęściej w praktyce: left_join. Pokaż, że klient z oddziałem 4 dostaje NA, a oddział w Gdańsku znika.</p>
+<p>Pytanie 3 to dobry moment na rozmowę o interpretacji: liczba filmów w dekadzie jest bardzo różna, a średnia z 6 filmów to nie to samo co średnia z 1326.</p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;
@@ -1453,21 +2193,510 @@ overflow: hidden!important;
 display:block!important;
 }</style></aside>
 </section>
-<section id="blok-ai-gemini-pisze-ty-sprawdzasz" class="slide level2 smaller">
-<h2>Blok AI: Gemini pisze, Ty sprawdzasz</h2>
-<p><strong>Szablon promptu</strong> (do skopiowania):</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb3-1"><a href></a>Pracuję w R z pakietem tidyverse. Moje dane `bank` mają kolumny:</span>
-<span id="cb3-2"><a href></a>&lt;wklej wynik glimpse(bank)&gt;</span>
-<span id="cb3-3"><a href></a></span>
-<span id="cb3-4"><a href></a>Cel: &lt;co ma wyjść, np. średnie saldo w grupach wykształcenia, malejąco&gt;.</span>
-<span id="cb3-5"><a href></a>Ograniczenia: użyj potoku |&gt;, bez pętli, dodaj komentarze po polsku.</span>
-<span id="cb3-6"><a href></a>Na końcu napisz, jak mogę sprawdzić, że wynik jest poprawny.</span></code></pre></div><button title="Kopiuj do schowka" class="code-copy-button"><i class="bi"></i></button></div>
-<p><strong>Zasady:</strong></p>
+<section id="znajdź-błąd" class="slide level2 w-interactive">
+<h2>Znajdź błąd</h2>
+<p><span class="w-tag">Sprawdź się</span> Kliknij linię, w której jest błąd. Każde losowanie to inny typowy problem.</p>
+<div id="bughunt" class="w-bug">
+
+</div>
+</section>
+<section id="złączenia-po-co" class="slide level2 smaller">
+<h2>Złączenia: po co?</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p>W <code>bank</code> kolumna <code>praca</code> ma <strong>kody</strong> 1–10. Ich znaczenie jest w osobnej tabeli (słowniku) <code>zawody.csv</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href></a>zawody <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">&quot;data/zawody.csv&quot;</span>)</span>
+<span id="cb23-2"><a href></a>zawody</span>
+<span id="cb23-3"><a href></a><span class="co">#&gt;   praca zawod</span></span>
+<span id="cb23-4"><a href></a><span class="co">#&gt; 1     1 urzędnik</span></span>
+<span id="cb23-5"><a href></a><span class="co">#&gt; 2     2 bezrobotny</span></span>
+<span id="cb23-6"><a href></a><span class="co">#&gt; 3     3 manager</span></span>
+<span id="cb23-7"><a href></a><span class="co">#&gt; 4     4 pokojówka</span></span>
+<span id="cb23-8"><a href></a><span class="co">#&gt; # ℹ 6 more rows</span></span></code></pre></div><button title="Kopiuj do schowka" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Złączenie dopisuje do każdego klienta nazwę zawodu, dopasowując wiersze po <strong>kluczu</strong> <code>praca</code>.</p>
+</div><div class="column" style="width:50%;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href></a>bank <span class="sc">|&gt;</span></span>
+<span id="cb24-2"><a href></a>  <span class="fu">left_join</span>(zawody, <span class="at">by =</span> <span class="fu">join_by</span>(praca)) <span class="sc">|&gt;</span></span>
+<span id="cb24-3"><a href></a>  <span class="fu">count</span>(zawod, <span class="at">sort =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb24-4"><a href></a><span class="co">#&gt;    zawod               n</span></span>
+<span id="cb24-5"><a href></a><span class="co">#&gt;  1 korporacja       9732</span></span>
+<span id="cb24-6"><a href></a><span class="co">#&gt;  2 manager          9458</span></span>
+<span id="cb24-7"><a href></a><span class="co">#&gt;  3 technik          7597</span></span>
+<span id="cb24-8"><a href></a><span class="co">#&gt;  4 urzędnik         5171</span></span>
+<span id="cb24-9"><a href></a><span class="co">#&gt;  5 usługi           5092</span></span>
+<span id="cb24-10"><a href></a><span class="co">#&gt; # ℹ 6 more rows</span></span></code></pre></div><button title="Kopiuj do schowka" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Działa jak <code>WYSZUKAJ.PIONOWO</code> w Excelu, ale dla całej tabeli naraz.</p>
+</div></div>
+</section>
+<section id="złączenia-na-kolorach" class="slide level2 w-interactive">
+<h2>Złączenia na kolorach</h2>
+<p><span class="w-tag">Przykład interaktywny</span> Wybierz rodzaj złączenia i zobacz, które wiersze zostają.</p>
+<div id="joins" class="w-join">
+
+</div>
+<aside class="notes">
+<p>Najczęściej w praktyce: left_join. Pokaż, że klient z oddziałem 4 dostaje NA, a oddział w Gdańsku znika. anti_join przydaje się do sprawdzania, czego brakuje w słowniku.</p>
+<style type="text/css">
+span.MJX_Assistive_MathML {
+position:absolute!important;
+clip: rect(1px, 1px, 1px, 1px);
+padding: 1px 0 0 0!important;
+border: 0!important;
+height: 1px!important;
+width: 1px!important;
+overflow: hidden!important;
+display:block!important;
+}</style></aside>
+</section>
+<section id="złączenia-ściągawka" class="slide level2 smaller">
+<h2>Złączenia: ściągawka</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Funkcja</th>
+<th>Co zostaje</th>
+<th>Kiedy</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>left_join(x, y)</code></td>
+<td>wszystkie wiersze <code>x</code>, braki z <code>y</code> jako <code>NA</code></td>
+<td><strong>najczęściej</strong>: dopisanie informacji ze słownika</td>
+</tr>
+<tr class="even">
+<td><code>inner_join(x, y)</code></td>
+<td>tylko wiersze z parą w obu tabelach</td>
+<td>gdy interesują nas tylko dopasowane</td>
+</tr>
+<tr class="odd">
+<td><code>full_join(x, y)</code></td>
+<td>wszystko z obu tabel</td>
+<td>łączenie dwóch list</td>
+</tr>
+<tr class="even">
+<td><code>anti_join(x, y)</code></td>
+<td>wiersze <code>x</code> <strong>bez</strong> pary w <code>y</code></td>
+<td>kontrola: czego brakuje w słowniku?</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-warning callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Po złączeniu zawsze sprawdź liczbę wierszy</strong></p>
+</div>
+<div class="callout-content">
+<p><code>left_join()</code> powinien zostawić tyle wierszy, ile było w <code>x</code>. Jeśli jest ich <strong>więcej</strong>, to w słowniku klucz się powtarza i część wierszy się zdublowała.</p>
+<p>Gdy kolumny klucza nazywają się inaczej: <code>join_by(praca == kod_zawodu)</code>.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="zadanie-4-polskie-nazwy-gatunków" class="slide level2 smaller">
+<h2>Zadanie 4: polskie nazwy gatunków</h2>
+<p><span class="w-tag">Zadanie · filmy</span></p>
+<div class="w-timer" data-widget="timer" data-minutes="12">
+
+</div>
+<p>Plik <code>data/gatunki.csv</code> to słownik: <code>gatunek</code> (po angielsku) → <code>gatunek_pl</code>.</p>
 <ol type="1">
-<li>Wklejamy <strong>strukturę</strong> danych (<code>glimpse()</code>), nie dane osobowe.</li>
-<li>Kod od AI zawsze <strong>uruchamiamy i sprawdzamy</strong> na 2–3 wierszach.</li>
-<li>Jeśli czegoś nie rozumiesz, poproś: „wyjaśnij linia po linii po polsku”.</li>
+<li>Wczytaj słownik do obiektu <code>gatunki</code> i obejrzyj go.</li>
+<li>Dołącz polskie nazwy do <code>filmy</code> funkcją <code>left_join()</code>. Czy liczba wierszy się zgadza?</li>
+<li>Ile filmów nie dostało polskiej nazwy (<code>is.na(gatunek_pl)</code>)?</li>
+<li>Użyj <code>anti_join()</code>, żeby sprawdzić, których gatunków brakuje w słowniku.</li>
+<li>Policz filmy według <code>gatunek_pl</code>. Który gatunek ze słownika nie występuje w filmach?</li>
 </ol>
+<button class="w-btn w-ghost w-small" data-reveal-target="ans-z4">
+Pokaż rozwiązanie
+</button>
+<div id="ans-z4" class="w-hidden">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href></a>gatunki <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">&quot;data/gatunki.csv&quot;</span>)</span>
+<span id="cb25-2"><a href></a>filmy_pl <span class="ot">&lt;-</span> filmy <span class="sc">|&gt;</span> <span class="fu">left_join</span>(gatunki, <span class="at">by =</span> <span class="fu">join_by</span>(gatunek))   <span class="co"># 2 961 wierszy, jak w filmy</span></span>
+<span id="cb25-3"><a href></a>filmy_pl <span class="sc">|&gt;</span> <span class="fu">filter</span>(<span class="fu">is.na</span>(gatunek_pl))                            <span class="co"># 5 filmów</span></span>
+<span id="cb25-4"><a href></a>filmy <span class="sc">|&gt;</span> <span class="fu">anti_join</span>(gatunki, <span class="at">by =</span> <span class="fu">join_by</span>(gatunek)) <span class="sc">|&gt;</span> <span class="fu">count</span>(gatunek)  <span class="co"># Musical, Thriller, Western</span></span>
+<span id="cb25-5"><a href></a>filmy_pl <span class="sc">|&gt;</span> <span class="fu">count</span>(gatunek_pl, <span class="at">sort =</span> <span class="cn">TRUE</span>)                      <span class="co"># komedia 848, akcja 738, ...</span></span>
+<span id="cb25-6"><a href></a>gatunki <span class="sc">|&gt;</span> <span class="fu">anti_join</span>(filmy, <span class="at">by =</span> <span class="fu">join_by</span>(gatunek))              <span class="co"># War (wojenny): brak w filmach</span></span></code></pre></div><button title="Kopiuj do schowka" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="tabela-przestawna-pivot_wider" class="slide level2 smaller">
+<h2>Tabela przestawna: <code>pivot_wider()</code></h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p>Wynik <code>count()</code> jest „długi”: jedna kombinacja w wierszu.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href></a>bank <span class="sc">|&gt;</span> <span class="fu">count</span>(wykszt, hipoteka)</span>
+<span id="cb26-2"><a href></a><span class="co">#&gt;   wykszt     hipoteka     n</span></span>
+<span id="cb26-3"><a href></a><span class="co">#&gt; 1 podstawowe nie       2957</span></span>
+<span id="cb26-4"><a href></a><span class="co">#&gt; 2 podstawowe tak       3894</span></span>
+<span id="cb26-5"><a href></a><span class="co">#&gt; 3 srednie    nie       9164</span></span>
+<span id="cb26-6"><a href></a><span class="co">#&gt; 4 srednie    tak      14038</span></span>
+<span id="cb26-7"><a href></a><span class="co">#&gt; # ℹ 4 more rows</span></span></code></pre></div><button title="Kopiuj do schowka" class="code-copy-button"><i class="bi"></i></button></div>
+</div><div class="column" style="width:50%;">
+<p>Do raportu wygodniej „szeroko”: wartości jednej zmiennej w kolumnach.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href></a>bank <span class="sc">|&gt;</span></span>
+<span id="cb27-2"><a href></a>  <span class="fu">count</span>(wykszt, hipoteka) <span class="sc">|&gt;</span></span>
+<span id="cb27-3"><a href></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> hipoteka,</span>
+<span id="cb27-4"><a href></a>              <span class="at">values_from =</span> n)</span>
+<span id="cb27-5"><a href></a><span class="co">#&gt;   wykszt       nie   tak</span></span>
+<span id="cb27-6"><a href></a><span class="co">#&gt; 1 podstawowe  2957  3894</span></span>
+<span id="cb27-7"><a href></a><span class="co">#&gt; 2 srednie     9164 14038</span></span>
+<span id="cb27-8"><a href></a><span class="co">#&gt; 3 wyzsze      6923  6378</span></span>
+<span id="cb27-9"><a href></a><span class="co">#&gt; 4 &lt;NA&gt;        1037   820</span></span></code></pre></div><button title="Kopiuj do schowka" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Odwrotnie: <code>pivot_longer()</code>. Obie funkcje są w pakiecie <code>tidyr</code>.</p>
+</div></div>
+</section>
+<section id="bank-odpowiedzi-na-nasze-pytania" class="slide level2 smaller">
+<h2>Bank: odpowiedzi na nasze pytania</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><strong>3. Kto częściej zakłada lokatę?</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href></a>bank <span class="sc">|&gt;</span></span>
+<span id="cb28-2"><a href></a>  <span class="fu">summarise</span>(</span>
+<span id="cb28-3"><a href></a>    <span class="at">lokata_proc =</span> <span class="fu">round</span>(<span class="dv">100</span> <span class="sc">*</span> <span class="fu">mean</span>(wynik <span class="sc">==</span> <span class="st">&quot;tak&quot;</span>), <span class="dv">1</span>),</span>
+<span id="cb28-4"><a href></a>    <span class="at">.by =</span> hipoteka)</span>
+<span id="cb28-5"><a href></a><span class="co">#&gt;   hipoteka lokata_proc</span></span>
+<span id="cb28-6"><a href></a><span class="co">#&gt; 1 tak              7.7</span></span>
+<span id="cb28-7"><a href></a><span class="co">#&gt; 2 nie             16.7</span></span></code></pre></div><button title="Kopiuj do schowka" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Klienci <strong>bez</strong> hipoteki zakładali lokatę ponad dwa razy częściej.</p>
+<p><strong>1.</strong> 82 klientów 60+ ma hipotekę. <strong>2.</strong> Najwyższe średnie saldo: wykształcenie wyższe (1758).</p>
+</div><div class="column" style="width:50%;">
+<p><strong>4. W których zawodach kampania działała najlepiej?</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href></a>bank <span class="sc">|&gt;</span></span>
+<span id="cb29-2"><a href></a>  <span class="fu">left_join</span>(zawody, <span class="at">by =</span> <span class="fu">join_by</span>(praca)) <span class="sc">|&gt;</span></span>
+<span id="cb29-3"><a href></a>  <span class="fu">summarise</span>(</span>
+<span id="cb29-4"><a href></a>    <span class="at">lokata_proc =</span> <span class="fu">round</span>(<span class="dv">100</span> <span class="sc">*</span> <span class="fu">mean</span>(wynik <span class="sc">==</span> <span class="st">&quot;tak&quot;</span>), <span class="dv">1</span>),</span>
+<span id="cb29-5"><a href></a>    <span class="at">.by =</span> zawod) <span class="sc">|&gt;</span></span>
+<span id="cb29-6"><a href></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(lokata_proc))</span>
+<span id="cb29-7"><a href></a><span class="co">#&gt;    zawod           lokata_proc</span></span>
+<span id="cb29-8"><a href></a><span class="co">#&gt;  1 emeryt                 22.8</span></span>
+<span id="cb29-9"><a href></a><span class="co">#&gt;  2 bezrobotny             15.5</span></span>
+<span id="cb29-10"><a href></a><span class="co">#&gt;  3 manager                13.8</span></span>
+<span id="cb29-11"><a href></a><span class="co">#&gt;  ...</span></span>
+<span id="cb29-12"><a href></a><span class="co">#&gt; 11 korporacja              7.3</span></span></code></pre></div><button title="Kopiuj do schowka" class="code-copy-button"><i class="bi"></i></button></div>
+</div></div>
+<aside class="notes">
+<p>mean(wynik == “tak”) to odsetek: porównanie daje TRUE/FALSE, a średnia z TRUE/FALSE to udział TRUE (zjazd 1: TRUE = 1). Dyskusja: czy z tego wynika, że warto dzwonić do emerytów? Korelacja, wielkość grup.</p>
+<style type="text/css">
+span.MJX_Assistive_MathML {
+position:absolute!important;
+clip: rect(1px, 1px, 1px, 1px);
+padding: 1px 0 0 0!important;
+border: 0!important;
+height: 1px!important;
+width: 1px!important;
+overflow: hidden!important;
+display:block!important;
+}</style></aside>
+</section>
+<section id="zapisanie-wyniku" class="slide level2 smaller">
+<h2>Zapisanie wyniku</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href></a><span class="fu">library</span>(writexl)</span>
+<span id="cb30-2"><a href></a></span>
+<span id="cb30-3"><a href></a>zestawienie <span class="ot">&lt;-</span> bank <span class="sc">|&gt;</span></span>
+<span id="cb30-4"><a href></a>  <span class="fu">summarise</span>(<span class="at">liczba =</span> <span class="fu">n</span>(),</span>
+<span id="cb30-5"><a href></a>            <span class="at">srednie_saldo =</span> <span class="fu">round</span>(<span class="fu">mean</span>(saldo)),</span>
+<span id="cb30-6"><a href></a>            <span class="at">.by =</span> wykszt)</span>
+<span id="cb30-7"><a href></a></span>
+<span id="cb30-8"><a href></a><span class="fu">write_xlsx</span>(zestawienie, <span class="st">&quot;wyniki/zestawienie.xlsx&quot;</span>)</span>
+<span id="cb30-9"><a href></a><span class="fu">write_csv2</span>(zestawienie, <span class="st">&quot;wyniki/zestawienie.csv&quot;</span>)</span></code></pre></div><button title="Kopiuj do schowka" class="code-copy-button"><i class="bi"></i></button></div>
+</div><div class="column" style="width:50%;">
+<ul>
+<li><code>write_xlsx()</code> (pakiet <code>writexl</code>) zapisuje plik Excela</li>
+<li><code>write_csv2()</code> zapisuje CSV ze średnikiem, który polski Excel otwiera poprawnie</li>
+<li>folder <code>wyniki</code> musi istnieć (utwórz go w panelu <em>Files</em>)</li>
+<li>w Posit Cloud plik pobierzesz: zaznacz go w <em>Files</em> → <em>More</em> → <em>Export</em></li>
+</ul>
+</div></div>
+<p><strong>Dla chętnych (zadanie 5):</strong> na <code>filmy2</code> zrób tabelę: dekady od 1980 w wierszach, <code>ocena_slowna</code> w kolumnach, w komórkach liczba filmów. Zapisz ją do Excela.</p>
+<button class="w-btn w-ghost w-small" data-reveal-target="ans-z5">
+Pokaż rozwiązanie
+</button>
+<div id="ans-z5" class="w-hidden">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href></a>tabela <span class="ot">&lt;-</span> filmy2 <span class="sc">|&gt;</span> <span class="fu">filter</span>(dekada <span class="sc">&gt;=</span> <span class="dv">1980</span>) <span class="sc">|&gt;</span> <span class="fu">count</span>(dekada, ocena_slowna) <span class="sc">|&gt;</span></span>
+<span id="cb31-2"><a href></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> ocena_slowna, <span class="at">values_from =</span> n)</span>
+<span id="cb31-3"><a href></a><span class="fu">write_xlsx</span>(tabela, <span class="st">&quot;wyniki/filmy_dekady.xlsx&quot;</span>)   <span class="co"># 1980: dobry 114, słaby 46, świetny 16 ...</span></span></code></pre></div><button title="Kopiuj do schowka" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section></section>
+<section>
+<section id="blok-ai-jak-pisać-prompty" class="title-slide slide level1 center" data-background-color="#1E252D">
+<h1>Blok AI: jak pisać prompty</h1>
+
+</section>
+<section id="ai-pisze-kod-ale-nie-widzi-twoich-danych" class="slide level2 smaller">
+<h2>AI pisze kod, ale nie widzi Twoich danych</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><strong>Co AI robi dobrze:</strong></p>
+<ul>
+<li>pisze pierwszą wersję kodu w kilka sekund</li>
+<li>tłumaczy kod i komunikaty o błędach po polsku</li>
+<li>podpowiada funkcje, których nie znasz</li>
+</ul>
+</div><div class="column" style="width:50%;">
+<p><strong>Na co uważać:</strong></p>
+<ul>
+<li><strong>zgaduje</strong> nazwy kolumn i ich wartości, jeśli ich nie podasz</li>
+<li>miesza stary i nowy zapis (<code>%&gt;%</code>, <code>group_by</code>, przestarzałe <code>spread()</code>)</li>
+<li>brzmi tak samo pewnie, gdy ma rację i gdy się myli</li>
+<li>nie wie, co chcesz osiągnąć, jeśli tego nie napiszesz</li>
+</ul>
+</div></div>
+<div class="callout callout-important callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Zasada kursu</strong></p>
+</div>
+<div class="callout-content">
+<p>AI pisze pierwszą wersję. <strong>Ty</strong> ją czytasz, uruchamiasz i sprawdzasz. Za wynik odpowiada człowiek.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="słaby-i-dobry-prompt" class="slide level2 smaller">
+<h2>Słaby i dobry prompt</h2>
+<div class="columns">
+<div class="column" style="width:38%;">
+<p><strong>Słaby:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb32-1"><a href></a>policz średnie saldo w R</span></code></pre></div><button title="Kopiuj do schowka" class="code-copy-button"><i class="bi"></i></button></div>
+<p>AI nie wie, jak nazywają się dane i kolumny, w jakich grupach liczyć, co zrobić z brakami ani jaki zapis stosujemy. Dostaniesz kod z wymyślonymi nazwami, np. <code>df$balance</code>.</p>
+</div><div class="column" style="width:62%;">
+<p><strong>Dobry:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb33"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb33-1"><a href></a>Pracuję w R z pakietem tidyverse (dplyr), używam potoku |&gt;.</span>
+<span id="cb33-2"><a href></a>Mam ramkę `bank` (45 tys. klientów). Wynik glimpse(bank):</span>
+<span id="cb33-3"><a href></a>$ wiek     &lt;dbl&gt; 58, 44, 33, 47, ...</span>
+<span id="cb33-4"><a href></a>$ wykszt   &lt;chr&gt; &quot;wyzsze&quot;, &quot;srednie&quot;, &quot;srednie&quot;, NA, ...</span>
+<span id="cb33-5"><a href></a>$ saldo    &lt;dbl&gt; 2143, 29, 2, 1506, ...</span>
+<span id="cb33-6"><a href></a>$ hipoteka &lt;chr&gt; &quot;tak&quot;, &quot;tak&quot;, &quot;tak&quot;, &quot;tak&quot;, ...</span>
+<span id="cb33-7"><a href></a></span>
+<span id="cb33-8"><a href></a>Cel: średnie saldo w każdej grupie wykształcenia, osobno dla</span>
+<span id="cb33-9"><a href></a>klientów z hipoteką i bez; hipoteka &quot;tak&quot;/&quot;nie&quot; w kolumnach.</span>
+<span id="cb33-10"><a href></a>Klientów bez informacji o wykształceniu pomiń.</span>
+<span id="cb33-11"><a href></a>Użyj summarise(.by = ) zamiast group_by().</span>
+<span id="cb33-12"><a href></a>Dodaj krótkie komentarze po polsku.</span>
+<span id="cb33-13"><a href></a>Na końcu napisz, jak mogę sprawdzić, czy wynik jest poprawny.</span></code></pre></div><button title="Kopiuj do schowka" class="code-copy-button"><i class="bi"></i></button></div>
+</div></div>
+</section>
+<section id="anatomia-dobrego-promptu" class="slide level2 smaller w-dense">
+<h2>Anatomia dobrego promptu</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 31%">
+<col style="width: 43%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Element</th>
+<th>Co napisać</th>
+<th>Przykład</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. <strong>Narzędzie</strong></td>
+<td>język, pakiety, styl kodu</td>
+<td>„R, tidyverse, potok <code>|&gt;</code>”</td>
+</tr>
+<tr class="even">
+<td>2. <strong>Dane</strong></td>
+<td>nazwa obiektu i <strong>struktura</strong>, znaczenie kodów</td>
+<td>wynik <code>glimpse()</code>, „praca: 1 = urzędnik, 2 = bezrobotny…”</td>
+</tr>
+<tr class="odd">
+<td>3. <strong>Cel</strong></td>
+<td>pytanie, na które szukasz odpowiedzi, i <strong>wygląd wyniku</strong></td>
+<td>„jeden wiersz na gatunek, kolumny: liczba i średnia ocena, malejąco”</td>
+</tr>
+<tr class="even">
+<td>4. <strong>Zasady</strong></td>
+<td>ograniczenia i wymagania</td>
+<td>„pomiń braki”, „bez pętli”, „nie zmieniaj oryginalnej tabeli”</td>
+</tr>
+<tr class="odd">
+<td>5. <strong>Forma odpowiedzi</strong></td>
+<td>jak ma wyglądać odpowiedź</td>
+<td>„jeden blok kodu, komentarze po polsku, bez długich wyjaśnień”</td>
+</tr>
+<tr class="even">
+<td>6. <strong>Sprawdzenie</strong></td>
+<td>poproś o sposób weryfikacji</td>
+<td>„jak sprawdzić, że wynik jest poprawny?”</td>
+</tr>
+</tbody>
+</table>
+<p>Nie każdy prompt potrzebuje wszystkich sześciu elementów, ale <strong>dane (2) i cel (3)</strong> są zawsze obowiązkowe.</p>
+</section>
+<section id="jak-pokazać-ai-swoje-dane-bezpiecznie" class="slide level2 smaller w-dense">
+<h2>Jak pokazać AI swoje dane (bezpiecznie)</h2>
+<div class="columns">
+<div class="column" style="width:55%;">
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Polecenie</th>
+<th>Co daje AI</th>
+<th>Kiedy</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>glimpse(dane)</code></td>
+<td>nazwy, typy, pierwsze wartości</td>
+<td><strong>prawie zawsze wystarczy</strong></td>
+</tr>
+<tr class="even">
+<td><code>names(dane)</code></td>
+<td>same nazwy kolumn</td>
+<td>duże tabele</td>
+</tr>
+<tr class="odd">
+<td><code>count(dane, kolumna)</code></td>
+<td>wszystkie wartości kategorii</td>
+<td>gdy filtrujesz po tekście</td>
+</tr>
+<tr class="even">
+<td><code>dput(head(dane, 5))</code></td>
+<td>5 wierszy jako kod, który AI może uruchomić</td>
+<td>tylko dane publiczne lub zmyślone</td>
+</tr>
+</tbody>
+</table>
+</div><div class="column" style="width:45%;">
+<div class="callout callout-warning callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Czego nie wklejamy</strong></p>
+</div>
+<div class="callout-content">
+<ul>
+<li>danych osobowych (imiona, PESEL, adresy, e-maile)</li>
+<li>poufnych danych firmy</li>
+<li>całych tabel</li>
+</ul>
+</div>
+</div>
+</div>
+<p>Gdy dane są wrażliwe, wklej tylko <strong>nazwy kolumn i typy</strong>, a przykładowe wartości zmyśl.</p>
+<p><code>count()</code> jest ważne: AI nie wie, że w kolumnie jest <code>&quot;wyzsze&quot;</code>, a nie <code>&quot;wyższe&quot;</code> czy <code>&quot;tertiary&quot;</code>.</p>
+</div></div>
+</section>
+<section id="szablon-promptu-do-skopiowania" class="slide level2 smaller">
+<h2>Szablon promptu (do skopiowania)</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb34"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb34-1"><a href></a>Pracuję w R z pakietem tidyverse (dplyr, tidyr). Używam potoku |&gt; i summarise(.by = ).</span>
+<span id="cb34-2"><a href></a></span>
+<span id="cb34-3"><a href></a>Moje dane to ramka `NAZWA`. Wynik glimpse(NAZWA):</span>
+<span id="cb34-4"><a href></a>&lt;wklej wynik glimpse()&gt;</span>
+<span id="cb34-5"><a href></a></span>
+<span id="cb34-6"><a href></a>Znaczenie kodów / ważne informacje o kolumnach:</span>
+<span id="cb34-7"><a href></a>&lt;np. ocena: skala 1-10, budzet w USD, gatunek po angielsku&gt;</span>
+<span id="cb34-8"><a href></a></span>
+<span id="cb34-9"><a href></a>Cel: &lt;na jakie pytanie chcę odpowiedzieć&gt;</span>
+<span id="cb34-10"><a href></a>Wynik ma wyglądać tak: &lt;jakie wiersze, jakie kolumny, sortowanie&gt;</span>
+<span id="cb34-11"><a href></a></span>
+<span id="cb34-12"><a href></a>Zasady: &lt;np. pomiń braki danych, bez pętli, nie nadpisuj NAZWA&gt;</span>
+<span id="cb34-13"><a href></a></span>
+<span id="cb34-14"><a href></a>Odpowiedz jednym blokiem kodu z krótkimi komentarzami po polsku.</span>
+<span id="cb34-15"><a href></a>Na końcu podaj 1-2 sposoby sprawdzenia, czy wynik jest poprawny.</span></code></pre></div><button title="Kopiuj do schowka" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Szablon jest też na ściągawce „Jak pisać prompty” (osobny plik HTML).</p>
+<aside class="notes">
+<p>Ikona kopiowania jest w prawym górnym rogu bloku. Słuchacze wklejają szablon do Gemini i uzupełniają.</p>
+<style type="text/css">
+span.MJX_Assistive_MathML {
+position:absolute!important;
+clip: rect(1px, 1px, 1px, 1px);
+padding: 1px 0 0 0!important;
+border: 0!important;
+height: 1px!important;
+width: 1px!important;
+overflow: hidden!important;
+display:block!important;
+}</style></aside>
+</section>
+<section id="prompt-to-rozmowa-nie-jedno-pytanie" class="slide level2 smaller w-dense">
+<h2>Prompt to rozmowa, nie jedno pytanie</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 27%">
+<col style="width: 72%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Sytuacja</th>
+<th>Co napisać w kolejnej wiadomości</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>kod daje <strong>błąd</strong></td>
+<td>„Kod zwraca błąd: <code>&lt;cały komunikat&gt;</code>. Popraw go.” i wklej fragment kodu, który go wywołał</td>
+</tr>
+<tr class="even">
+<td>wynik wygląda <strong>dziwnie</strong></td>
+<td>„Spodziewałem się ok. 3 tys. wierszy, a dostałem 0. Co może być przyczyną?”</td>
+</tr>
+<tr class="odd">
+<td><strong>nie rozumiesz</strong> kodu</td>
+<td>„Wyjaśnij ten kod linia po linii, jak osobie, która zna Excela, ale nie programuje.”</td>
+</tr>
+<tr class="even">
+<td>kod jest <strong>za trudny</strong></td>
+<td>„Uprość to. Użyj tylko filter, mutate, summarise i arrange.”</td>
+</tr>
+<tr class="odd">
+<td><strong>stary zapis</strong></td>
+<td>„Zamiast group_by() użyj .by, zamiast spread() użyj pivot_wider().”</td>
+</tr>
+<tr class="even">
+<td>chcesz się <strong>nauczyć</strong></td>
+<td>„Nie podawaj rozwiązania. Podpowiedz, której funkcji użyć.”</td>
+</tr>
+</tbody>
+</table>
+<p>Jeśli po 2–3 poprawkach AI krąży w kółko, zacznij <strong>nową rozmowę</strong> z lepszym pierwszym promptem.</p>
+</section>
+<section id="sprawdź-kod-od-ai-lista-kontrolna" class="slide level2 smaller">
+<h2>Sprawdź kod od AI: lista kontrolna</h2>
+<div class="columns">
+<div class="column" style="width:55%;">
+<ol type="1">
+<li><strong>Czy rozumiem każdą linię?</strong> Jeśli nie, poproś o wyjaśnienie.</li>
+<li><strong>Czy kolumny istnieją?</strong> Porównaj z <code>glimpse()</code>.</li>
+<li><strong>Czy liczba wierszy ma sens?</strong> Po <code>filter()</code> i po złączeniu.</li>
+<li><strong>Co z brakami danych?</strong> Czy są pominięte celowo, czy „po cichu”?</li>
+<li><strong>Sprawdź jedną liczbę ręcznie</strong>, np. jedną grupę osobnym <code>filter()</code>.</li>
+<li><strong>Czy nie ma przestarzałych funkcji?</strong> <code>spread()</code>, <code>gather()</code>, <code>summarise_each()</code>, <code>funs()</code>.</li>
+</ol>
+</div><div class="column" style="width:45%;">
+<p>Przykład kroku 5:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb35"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href></a><span class="co"># AI policzyło średnie saldo w grupach.</span></span>
+<span id="cb35-2"><a href></a><span class="co"># Sprawdzam jedną grupę osobno:</span></span>
+<span id="cb35-3"><a href></a>bank <span class="sc">|&gt;</span></span>
+<span id="cb35-4"><a href></a>  <span class="fu">filter</span>(wykszt <span class="sc">==</span> <span class="st">&quot;wyzsze&quot;</span>) <span class="sc">|&gt;</span></span>
+<span id="cb35-5"><a href></a>  <span class="fu">summarise</span>(<span class="fu">mean</span>(saldo))</span>
+<span id="cb35-6"><a href></a><span class="co">#&gt; 1758.</span></span></code></pre></div><button title="Kopiuj do schowka" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Zgadza się z tabelą od AI? Dopiero wtedy wynik trafia do raportu.</p>
+</div></div>
 </section>
 <section id="polowanie-na-błędy-ai" class="slide level2 w-interactive">
 <h2>Polowanie na błędy AI</h2>
@@ -1489,6 +2718,94 @@ overflow: hidden!important;
 display:block!important;
 }</style></aside>
 </section>
+<section id="zadanie-z-gemini" class="slide level2 smaller">
+<h2>Zadanie z Gemini</h2>
+<p><span class="w-tag">Zadanie · filmy</span></p>
+<div class="columns">
+<div class="column" style="width:55%;">
+<p>Odpowiedz na pytania z pomocą <a href="https://gemini.google.com">Gemini</a>:</p>
+<ol type="1">
+<li>Który reżyser, mający w zbiorze co najmniej 8 filmów, ma najwyższą średnią ocenę?</li>
+<li>Które 3 filmy z budżetem co najmniej 1 mln USD miały najwyższy zwrot (przychód / budżet)?</li>
+<li>Czy filmy z budżetem od 100 mln USD mają średnio wyższe oceny niż pozostałe?</li>
+</ol>
+<p><strong>Najpierw</strong> wpisz do Gemini słaby prompt („policz w R najlepszego reżysera”). <strong>Potem</strong> użyj szablonu. Porównaj odpowiedzi.</p>
+</div><div class="column" style="width:45%;">
+<div class="w-timer" data-widget="timer" data-minutes="30">
+
+</div>
+<div style="clear:both">
+
+</div>
+<p>Przy każdym pytaniu:</p>
+<ul>
+<li>przejdź listę kontrolną (zwłaszcza krok 5)</li>
+<li>zapisz w skrypcie jako komentarz <strong>prompt, który zadziałał</strong></li>
+<li>zanotuj jedną rzecz, którą AI zrobiło źle albo inaczej, niż chciałeś</li>
+</ul>
+<p>Na koniec: odpowiedź na pytanie 1 w Poll Everywhere.</p>
+<button class="w-btn w-ghost w-small" data-reveal-target="ans-ai">
+Pokaż wyniki
+</button>
+<div id="ans-ai" class="w-hidden">
+<ol type="1">
+<li>Christopher Nolan (8 filmów, średnio 8.43), dalej Tarantino (8.2)</li>
+<li>Snow White and the Seven Dwarfs (×92.5), The Devil Inside (×53.2), Gone with the Wind (×50)</li>
+<li>tak, choć różnica jest mała: 6.63 (294 filmy) wobec 6.36 (2 667 filmów)</li>
+</ol>
+</div>
+</div></div>
+<aside class="notes">
+<p>Omówienie: co AI zrobiło inaczej przy słabym prompcie? Typowo: wymyślone nazwy kolumn (director, rating), brak warunku „co najmniej 8 filmów”, przy zwrocie dzielenie przez bardzo małe budżety (dlatego próg 1 mln USD).</p>
+<style type="text/css">
+span.MJX_Assistive_MathML {
+position:absolute!important;
+clip: rect(1px, 1px, 1px, 1px);
+padding: 1px 0 0 0!important;
+border: 0!important;
+height: 1px!important;
+width: 1px!important;
+overflow: hidden!important;
+display:block!important;
+}</style></aside>
+</section></section>
+<section>
+<section id="podsumowanie" class="title-slide slide level1 center" data-background-color="#1E252D">
+<h1>Podsumowanie</h1>
+
+</section>
+<section id="ściągawka-zjazdu-2" class="slide level2 smaller">
+<h2>Ściągawka zjazdu 2</h2>
+<div class="columns">
+<div class="column" style="width:52%;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb36"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb36-2"><a href></a><span class="fu">library</span>(readxl)</span>
+<span id="cb36-3"><a href></a></span>
+<span id="cb36-4"><a href></a>dane <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">&quot;data/plik.csv&quot;</span>)   <span class="co"># lub read_excel()</span></span>
+<span id="cb36-5"><a href></a><span class="fu">glimpse</span>(dane)</span>
+<span id="cb36-6"><a href></a></span>
+<span id="cb36-7"><a href></a>wynik <span class="ot">&lt;-</span> dane <span class="sc">|&gt;</span></span>
+<span id="cb36-8"><a href></a>  <span class="fu">filter</span>(warunek) <span class="sc">|&gt;</span></span>
+<span id="cb36-9"><a href></a>  <span class="fu">mutate</span>(<span class="at">nowa =</span> wzór) <span class="sc">|&gt;</span></span>
+<span id="cb36-10"><a href></a>  <span class="fu">summarise</span>(<span class="at">liczba =</span> <span class="fu">n</span>(),</span>
+<span id="cb36-11"><a href></a>            <span class="at">srednia =</span> <span class="fu">mean</span>(x, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb36-12"><a href></a>            <span class="at">.by =</span> grupa) <span class="sc">|&gt;</span></span>
+<span id="cb36-13"><a href></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(srednia))</span>
+<span id="cb36-14"><a href></a></span>
+<span id="cb36-15"><a href></a>dane <span class="sc">|&gt;</span> <span class="fu">left_join</span>(slownik, <span class="at">by =</span> <span class="fu">join_by</span>(klucz))</span>
+<span id="cb36-16"><a href></a>writexl<span class="sc">::</span><span class="fu">write_xlsx</span>(wynik, <span class="st">&quot;wyniki/wynik.xlsx&quot;</span>)</span></code></pre></div><button title="Kopiuj do schowka" class="code-copy-button"><i class="bi"></i></button></div>
+</div><div class="column" style="width:48%;">
+<ul>
+<li><strong>wiersze</strong>: <code>filter()</code>, <strong>kolumny</strong>: <code>select()</code></li>
+<li><strong>nowe kolumny</strong>: <code>mutate()</code> z <code>case_when()</code></li>
+<li><strong>kolejność</strong>: <code>arrange()</code>, <code>slice_max()</code></li>
+<li><strong>zestawienia</strong>: <code>summarise(.by = )</code>, <code>count()</code></li>
+<li><strong>słowniki</strong>: <code>left_join()</code>, kontrola: <code>anti_join()</code></li>
+<li><strong>do raportu</strong>: <code>pivot_wider()</code>, <code>write_xlsx()</code></li>
+</ul>
+<p>Więcej: <a href="https://rstudio.github.io/cheatsheets/data-transformation.pdf">ściągawka dplyr (Posit)</a>, rozdział <a href="https://r4ds.hadley.nz/data-transform">Data transformation w R4DS</a>.</p>
+</div></div>
+</section>
 <section id="uruchom-r-w-przeglądarce" class="slide level2 w-interactive">
 <h2>Uruchom R w przeglądarce</h2>
 <p><span class="w-tag">Przykład interaktywny</span> Prawdziwy R (webR) działa w tej prezentacji. Pierwsze uruchomienie trwa kilkanaście sekund i wymaga internetu.</p>
@@ -1498,15 +2815,20 @@ display:block!important;
 </section>
 <section id="na-następny-zjazd-twoje-dane" class="slide level2 smaller">
 <h2>Na następny zjazd: Twoje dane</h2>
+<div class="columns">
+<div class="column" style="width:55%;">
 <ol type="1">
-<li>Wczytaj swój zbiór (<code>read_csv()</code> lub <code>read_excel()</code>) i zrób <code>glimpse()</code>.</li>
-<li>Zadaj danym <strong>jedno pytanie</strong> i odpowiedz potokiem: <code>filter()</code> → <code>summarise(.by = )</code> → <code>arrange()</code>.</li>
-<li>Jeśli utkniesz, użyj szablonu promptu z Gemini i <strong>sprawdź wynik</strong> na kilku wierszach.</li>
+<li>Wczytaj swój zbiór (<code>read_csv()</code> lub <code>read_excel()</code>) i zrób <code>glimpse()</code>. Czy typy kolumn mają sens?</li>
+<li>Weź jedno z 3 pytań zapisanych po zjeździe 1 i odpowiedz na nie potokiem: <code>filter()</code> → <code>summarise(.by = )</code> → <code>arrange()</code>.</li>
+<li>Jeśli utkniesz: szablon promptu i lista kontrolna ze ściągawki.</li>
 <li>Zapisz wynik: <code>writexl::write_xlsx(wynik, &quot;wynik.xlsx&quot;)</code>.</li>
+<li>Zapisz w skrypcie (jako komentarz) prompt, który pomógł najbardziej.</li>
 </ol>
-<p><strong>Karta wyjścia</strong> w Poll Everywhere: <em>„Co dziś było najmniej jasne?”</em> (chmura słów)</p>
+</div><div class="column" style="width:45%;">
+<p><strong>Na zjeździe 3:</strong> wykresy w <code>ggplot2</code>, czyli tabelę z dzisiaj zamienimy w obrazek.</p>
+</div></div>
 
-</section>
+</section></section>
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
