@@ -80,7 +80,7 @@ install.packages(c("tidyverse", "readxl", "writexl"))
 **10 pytań, ok. 10 minut.** Odpowiadasz na telefonie albo w nowej karcie przeglądarki. Ten adres przyda się na każdym zjeździe:
 
 ::: {style="font-size:1.6em; font-weight:bold; color:#6B5CE0; margin:0.4em 0;"}
-[ADRES-QUIZU]
+https://lwawrowski-cdv.share.connect.posit.cloud
 :::
 
 - bez punktów za szybkość i bez rankingu
@@ -491,7 +491,7 @@ Zacznij od samego filter, potem dokładaj kroki. Zapytaj: dlaczego po summarise 
 Wracamy do aplikacji z quizem, **ten sam adres** co na początku zajęć:
 
 ::: {style="font-size:1.6em; font-weight:bold; color:#6B5CE0; margin:0.4em 0;"}
-[ADRES-QUIZU]
+https://lwawrowski-cdv.share.connect.posit.cloud
 :::
 
 10 krótkich sytuacji z danymi `bank`. Do każdej wybierz czasownik: `filter()`, `select()`, `mutate()`, `summarise()` albo `arrange()`.
